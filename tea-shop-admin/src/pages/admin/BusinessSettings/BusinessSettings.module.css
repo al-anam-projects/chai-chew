@@ -1,0 +1,502 @@
+
+/* ========================================
+   BUSINESS SETTINGS PAGE
+======================================== */
+
+.page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px 30px;
+    color: #30231e;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   FIXED PAGE HEADING
+======================================== */
+
+.pageHeader {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 24px 0;
+    margin-bottom: 22px;
+
+    background: #f8f5f2;
+    border-bottom: 1px solid #eee6e0;
+}
+
+.pageHeader h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    margin: 0 0 8px;
+    color: #30231e;
+}
+
+.pageHeader p {
+    margin: 0;
+    color: #8a7b74;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 30px;
+    background: #f5eee7;
+    border: 1px solid #eadbce;
+    color: #79533c;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ========================================
+   SECTION CARDS
+======================================== */
+
+.section {
+    background: #ffffff;
+    border: 1px solid #eee6e0;
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(48, 35, 30, 0.045);
+    transition: box-shadow 0.2s ease;
+}
+
+.section:hover {
+    box-shadow: 0 6px 22px rgba(48, 35, 30, 0.065);
+}
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.sectionIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6eee8;
+    color: #80543b;
+    flex-shrink: 0;
+}
+
+.sectionHeader h2 {
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 5px;
+    color: #392a23;
+}
+
+.sectionHeader p {
+    color: #94857e;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ========================================
+   BUSINESS LOGO
+======================================== */
+
+.logoArea {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+    margin-bottom: 28px;
+    background: #fcfaf8;
+    border: 1px dashed #dfd1c7;
+    border-radius: 14px;
+}
+
+.logoPreview {
+    width: 105px;
+    height: 105px;
+    border-radius: 14px;
+    background: #f0e8e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #997b67;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logoPreview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logoDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+.logoDetails h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #392a23;
+}
+
+.logoDetails p {
+    color: #94857e;
+    font-size: 12px;
+    margin: 0 0 15px;
+}
+
+.fileInput {
+    display: none;
+}
+
+.logoActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ========================================
+   FORM GRID
+======================================== */
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.field label {
+    color: #51413a;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e5dcd5;
+    border-radius: 9px;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: #30231e;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input,
+.field select {
+    height: 46px;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 95px;
+    line-height: 1.6;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #987052;
+    box-shadow: 0 0 0 3px rgba(152, 112, 82, 0.11);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #b3a7a0;
+}
+
+.field small {
+    color: #9a8b83;
+    font-size: 11px;
+}
+
+.fullWidth {
+    grid-column: 1 / -1;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.primaryButton,
+.secondaryButton,
+.deleteButton,
+.saveButton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.primaryButton {
+    background: #80543b;
+    border: 1px solid #80543b;
+    color: #ffffff;
+}
+
+.primaryButton:hover {
+    background: #69432e;
+    transform: translateY(-1px);
+}
+
+.secondaryButton {
+    background: #ffffff;
+    border: 1px solid #ded3ca;
+    color: #604a3d;
+}
+
+.secondaryButton:hover {
+    background: #f8f3ef;
+    border-color: #c9ad98;
+}
+
+.deleteButton {
+    background: #fff5f3;
+    border: 1px solid #f0d3ce;
+    color: #b64d40;
+}
+
+.deleteButton:hover {
+    background: #ffebe7;
+    border-color: #e7b9b0;
+}
+
+.saveButton {
+    min-width: 165px;
+    min-height: 46px;
+    background: #80543b;
+    border: 1px solid #80543b;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.saveButton:hover {
+    background: #69432e;
+    transform: translateY(-1px);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.deleteButton:disabled,
+.saveButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 20px;
+}
+
+/* ========================================
+   ERROR AND SUCCESS MESSAGES
+======================================== */
+
+.errorMessage,
+.successMessage {
+    padding: 14px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.errorMessage {
+    background: #fff0ed;
+    border: 1px solid #f3d1ca;
+    color: #ae4134;
+}
+
+.successMessage {
+    background: #edf8f0;
+    border: 1px solid #cce8d3;
+    color: #287443;
+}
+
+/* ========================================
+   LOADING
+======================================== */
+
+.loading {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    color: #80543b;
+    font-size: 14px;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+    .page {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .section {
+        padding: 22px;
+    }
+
+    .formGrid {
+        gap: 18px;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+    .page {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .pageHeader {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+        margin-bottom: 18px;
+    }
+
+    .pageHeader h1 {
+        font-size: 23px;
+    }
+
+    .section {
+        padding: 19px;
+        margin-bottom: 17px;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .fullWidth {
+        grid-column: auto;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+    .page {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .pageHeader h1 {
+        font-size: 21px;
+    }
+
+    .pageHeader p {
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .sectionHeader {
+        gap: 11px;
+        margin-bottom: 20px;
+    }
+
+    .sectionIcon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .logoArea {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .logoActions {
+        width: 100%;
+    }
+
+    .logoActions button {
+        flex: 1;
+    }
+
+    .formActions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .formActions button {
+        width: 100%;
+    }
+}

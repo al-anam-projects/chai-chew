@@ -1,0 +1,89 @@
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #f7f8f7;
+}
+
+/* MAIN AREA */
+
+.mainArea {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 270px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.header {
+    height: 75px;
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.header h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #282828;
+}
+
+.header p {
+    margin: 0;
+    font-size: 11px;
+    color: #929292;
+}
+
+.headerUser {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.headerUser span {
+    font-size: 12px;
+    font-weight: 650;
+    color: #333;
+}
+
+.headerUser small {
+    font-size: 10px;
+    color: #888;
+}
+
+/* PAGE CONTENT */
+
+.pageContent {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 28px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .mainArea {
+        margin-left: 245px;
+    }
+
+    .header {
+        padding: 0 16px;
+    }
+
+    .pageContent {
+        padding: 18px 15px;
+    }
+}
