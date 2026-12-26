@@ -6,18 +6,39 @@
     background: #f7f8f7;
 }
 
-/* MAIN AREA */
+/* =========================================
+   SIDEBAR DRAWER
+========================================= */
+
+.sidebarDrawer {
+    position: relative;
+    z-index: 100;
+}
+
+/* Overlay hidden by default */
+
+.sidebarOverlay {
+    display: none;
+}
+
+/* =========================================
+   MAIN AREA
+========================================= */
 
 .mainArea {
     flex: 1;
     min-width: 0;
     min-height: 100vh;
-    margin-left: 270px;
+
+    margin-left: 325px;
+
     display: flex;
     flex-direction: column;
 }
 
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
 
 .header {
     height: 75px;
@@ -31,10 +52,26 @@
 
     background: #ffffff;
     border-bottom: 1px solid #eeeeee;
+
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.pageHeading {
+    min-width: 0;
 }
 
 .header h2 {
     margin: 0 0 5px;
+
     font-size: 19px;
     font-weight: 700;
     color: #282828;
@@ -42,15 +79,22 @@
 
 .header p {
     margin: 0;
+
     font-size: 11px;
     color: #929292;
 }
+
+/* =========================================
+   HEADER USER
+========================================= */
 
 .headerUser {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
+
+    flex-shrink: 0;
 }
 
 .headerUser span {
@@ -64,26 +108,249 @@
     color: #888;
 }
 
-/* PAGE CONTENT */
+/* =========================================
+   MENU BUTTON
+========================================= */
+
+.menuButton {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e9e9e9;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #292929;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.menuButton:hover {
+    background: #f5f5f5;
+    border-color: #dcdcdc;
+}
+
+.menuButton:focus-visible {
+    outline: 2px solid #333333;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
 
 .pageContent {
     flex: 1;
     min-width: 0;
+
     padding: 25px 28px;
+
+    box-sizing: border-box;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   TABLET
+========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .mainArea {
-        margin-left: 245px;
+        margin-left: 285px;
     }
 
     .header {
-        padding: 0 16px;
+        padding: 0 20px;
     }
 
     .pageContent {
-        padding: 18px 15px;
+        padding: 22px 20px;
+    }
+}
+
+/* =========================================
+   MOBILE AND TABLET DRAWER
+========================================= */
+
+@media (max-width: 768px) {
+    .sidebarDrawer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: 285px;
+        max-width: 85vw;
+
+        z-index: 200;
+
+        pointer-events: none;
+    }
+
+    /*
+       The AdminSidebar root is transformed
+       to create the mobile slide-in drawer.
+    */
+
+    .sidebarDrawer > * {
+        height: 100%;
+        max-height: 100vh;
+
+        transform: translateX(-110%);
+        transition: transform 0.28s ease;
+
+        pointer-events: auto;
+    }
+
+    .sidebarDrawerOpen {
+        pointer-events: auto;
+    }
+
+    .sidebarDrawerOpen > * {
+        transform: translateX(0);
+    }
+
+    /* Background overlay */
+
+    .sidebarOverlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 150;
+
+        background: rgba(0, 0, 0, 0.42);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    .overlayVisible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* Main area takes full width */
+
+    .mainArea {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .menuButton {
+        display: flex;
+    }
+
+    .header {
+        height: 68px;
+        min-height: 68px;
+
+        padding: 0 18px;
+    }
+
+    .header h2 {
+        font-size: 17px;
+    }
+
+    .header p {
+        font-size: 10px;
+    }
+
+    .pageContent {
+        padding: 20px 16px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    .header {
+        height: 64px;
+        min-height: 64px;
+
+        padding: 0 12px;
+    }
+
+    .headerLeft {
+        gap: 9px;
+    }
+
+    .menuButton {
+        width: 37px;
+        height: 37px;
+        border-radius: 9px;
+    }
+
+    .header h2 {
+        font-size: 15px;
+        margin-bottom: 3px;
+    }
+
+    .header p {
+        font-size: 9px;
+    }
+
+    .headerUser {
+        gap: 3px;
+    }
+
+    .headerUser span {
+        font-size: 10px;
+    }
+
+    .headerUser small {
+        font-size: 9px;
+    }
+
+    .pageContent {
+        padding: 15px 12px;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 350px) {
+    .headerUser {
+        display: none;
+    }
+
+    .header h2 {
+        font-size: 15px;
+    }
+
+    .pageContent {
+        padding: 12px 10px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebarDrawer > *,
+    .sidebarOverlay,
+    .menuButton {
+        transition: none;
     }
 }

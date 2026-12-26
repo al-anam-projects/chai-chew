@@ -2,7 +2,6 @@
 package org.example.backend.Product.controller;
 
 import jakarta.validation.Valid;
-
 import lombok.RequiredArgsConstructor;
 
 import org.example.backend.Product.dto.ProductRequest;
@@ -10,74 +9,76 @@ import org.example.backend.Product.dto.ProductResponse;
 import org.example.backend.Product.dto.CustomerProductResponse;
 import org.example.backend.Product.service.ProductService;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/tea-shop")
 @RequiredArgsConstructor
 public class ProductController {
 
     private final ProductService productService;
 
-
     // =========================================
     // ADMIN PRODUCT APIs
     // =========================================
-
-    // CREATE PRODUCT
 
     @PostMapping("/admin/products")
     public ResponseEntity<ProductResponse> createProduct(
             @Valid @RequestBody ProductRequest request) {
 
-        return ResponseEntity.ok(
-                productService.createProduct(request)
-        );
+        return ResponseEntity.status(201)
+                .body(productService.createProduct(request));
     }
-
-
-    // GET ALL PRODUCTS
 
     @GetMapping("/admin/products")
-    public ResponseEntity<List<ProductResponse>> getAllProducts() {
+    public ResponseEntity<Page<ProductResponse>> getAllProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
 
         return ResponseEntity.ok(
-                productService.getAllProducts()
-        );
+                productService.getAllProducts(page, size));
     }
-
-
-    // GET PRODUCTS BY CATEGORY
 
     @GetMapping("/admin/products/category/{categoryId}")
-    public ResponseEntity<List<ProductResponse>> getProductsByCategory(
-            @PathVariable Long categoryId) {
+    public ResponseEntity<Page<ProductResponse>> getProductsByCategory(
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
 
         return ResponseEntity.ok(
-                productService.getProductsByCategory(categoryId)
-        );
+                productService.getProductsByCategory(categoryId, page, size));
     }
 
+    @GetMapping("/admin/products/active")
+    public ResponseEntity<Page<ProductResponse>> getActiveProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
 
-    // GET PRODUCT BY ID
+        return ResponseEntity.ok(
+                productService.getActiveProducts(page, size));
+    }
+
+    @GetMapping("/admin/products/status")
+    public ResponseEntity<Page<ProductResponse>> getProductsByStatus(
+            @RequestParam Boolean active,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
+
+        return ResponseEntity.ok(
+                productService.getProductsByStatus(active, page, size));
+    }
 
     @GetMapping("/admin/products/{id}")
     public ResponseEntity<ProductResponse> getProductById(
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                productService.getProductById(id)
-        );
+                productService.getProductById(id));
     }
-
-
-    // UPDATE PRODUCT
 
     @PutMapping("/admin/products/{id}")
     public ResponseEntity<ProductResponse> updateProduct(
@@ -85,131 +86,100 @@ public class ProductController {
             @Valid @RequestBody ProductRequest request) {
 
         return ResponseEntity.ok(
-                productService.updateProduct(id, request)
-        );
+                productService.updateProduct(id, request));
     }
 
-
     // =========================================
-    // MAIN IMAGE APIs
+    // MAIN IMAGE
     // =========================================
-
-    // UPLOAD / REPLACE MAIN IMAGE
 
     @PostMapping(
             value = "/admin/products/{id}/main-image",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ProductResponse> uploadMainImage(
             @PathVariable Long id,
             @RequestParam("image") MultipartFile image) {
 
         return ResponseEntity.ok(
-                productService.uploadMainImage(id, image)
-        );
+                productService.uploadMainImage(id, image));
     }
-
-
-    // DELETE MAIN IMAGE
 
     @DeleteMapping("/admin/products/{id}/main-image")
     public ResponseEntity<ProductResponse> deleteMainImage(
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                productService.deleteMainImage(id)
-        );
+                productService.deleteMainImage(id));
     }
 
-
     // =========================================
-    // SECOND IMAGE APIs
+    // SECOND IMAGE
     // =========================================
-
-    // UPLOAD / REPLACE SECOND IMAGE
 
     @PostMapping(
             value = "/admin/products/{id}/second-image",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ProductResponse> uploadSecondImage(
             @PathVariable Long id,
             @RequestParam("image") MultipartFile image) {
 
         return ResponseEntity.ok(
-                productService.uploadSecondImage(id, image)
-        );
+                productService.uploadSecondImage(id, image));
     }
-
-
-    // DELETE SECOND IMAGE
 
     @DeleteMapping("/admin/products/{id}/second-image")
     public ResponseEntity<ProductResponse> deleteSecondImage(
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                productService.deleteSecondImage(id)
-        );
+                productService.deleteSecondImage(id));
     }
 
-
     // =========================================
-    // THIRD IMAGE APIs
+    // THIRD IMAGE
     // =========================================
-
-    // UPLOAD / REPLACE THIRD IMAGE
 
     @PostMapping(
             value = "/admin/products/{id}/third-image",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ProductResponse> uploadThirdImage(
             @PathVariable Long id,
             @RequestParam("image") MultipartFile image) {
 
         return ResponseEntity.ok(
-                productService.uploadThirdImage(id, image)
-        );
+                productService.uploadThirdImage(id, image));
     }
-
-
-    // DELETE THIRD IMAGE
 
     @DeleteMapping("/admin/products/{id}/third-image")
     public ResponseEntity<ProductResponse> deleteThirdImage(
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                productService.deleteThirdImage(id)
-        );
+                productService.deleteThirdImage(id));
     }
-
 
     // =========================================
     // CUSTOMER PUBLIC APIs
     // =========================================
 
-    // GET ALL ACTIVE AND AVAILABLE PRODUCTS
-
     @GetMapping("/public/products")
-    public ResponseEntity<List<CustomerProductResponse>> getCustomerProducts() {
+    public ResponseEntity<Page<CustomerProductResponse>> getCustomerProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
 
         return ResponseEntity.ok(
-                productService.getCustomerProducts()
-        );
+                productService.getCustomerProducts(page, size));
     }
 
-
-    // GET ACTIVE AND AVAILABLE PRODUCTS BY CATEGORY
-
     @GetMapping("/public/products/category/{categoryId}")
-    public ResponseEntity<List<CustomerProductResponse>>
+    public ResponseEntity<Page<CustomerProductResponse>>
     getCustomerProductsByCategory(
-            @PathVariable Long categoryId) {
+            @PathVariable Long categoryId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
 
         return ResponseEntity.ok(
-                productService.getCustomerProductsByCategory(categoryId)
-        );
+                productService.getCustomerProductsByCategory(
+                        categoryId, page, size));
     }
 }

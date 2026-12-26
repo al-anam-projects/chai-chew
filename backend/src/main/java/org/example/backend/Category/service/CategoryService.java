@@ -9,9 +9,13 @@ import lombok.RequiredArgsConstructor;
 import org.example.backend.Category.dto.CategoryRequest;
 import org.example.backend.Category.dto.CategoryResponse;
 import org.example.backend.Category.entity.Category;
-
-
 import org.example.backend.Category.repo.CategoryRepository;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +32,8 @@ public class CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final Cloudinary cloudinary;
+
+    private static final int PAGE_SIZE = 5;
 
     // CREATE CATEGORY
     @Transactional
@@ -47,26 +53,54 @@ public class CategoryService {
         category.setCategoryName(categoryName);
         category.setDescription(request.getDescription());
         category.setAiDescription(request.getAiDescription());
+
         category.setDisplayOrder(
                 request.getDisplayOrder() == null ? 0 : request.getDisplayOrder()
         );
+
         category.setActive(
                 request.getActive() == null || request.getActive()
         );
 
-        Category savedCategory = categoryRepository.save(category);
-
-        return mapToResponse(savedCategory);
+        return mapToResponse(categoryRepository.save(category));
     }
 
-    // GET ALL CATEGORIES - ADMIN
+    // GET ALL CATEGORIES - PAGINATION + SEARCH
     @Transactional(readOnly = true)
-    public List<CategoryResponse> getAllCategories() {
+    public Page<CategoryResponse> getAllCategories(
+            int page,
+            String keyword
+    ) {
 
-        return categoryRepository.findAllByOrderByDisplayOrderAsc()
-                .stream()
-                .map(this::mapToResponse)
-                .toList();
+        if (page < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Page number cannot be negative"
+            );
+        }
+
+        Pageable pageable = PageRequest.of(
+                page,
+                PAGE_SIZE,
+                Sort.by(
+                        Sort.Order.asc("displayOrder"),
+                        Sort.Order.asc("id")
+                )
+        );
+
+        Page<Category> categories;
+
+        if (keyword != null && !keyword.isBlank()) {
+            categories = categoryRepository
+                    .findByCategoryNameContainingIgnoreCase(
+                            keyword.trim(),
+                            pageable
+                    );
+        } else {
+            categories = categoryRepository.findAll(pageable);
+        }
+
+        return categories.map(this::mapToResponse);
     }
 
     // GET ACTIVE CATEGORIES - CUSTOMER
@@ -83,16 +117,15 @@ public class CategoryService {
     @Transactional(readOnly = true)
     public CategoryResponse getCategoryById(Long id) {
 
-        Category category = getCategoryEntity(id);
-
-        return mapToResponse(category);
+        return mapToResponse(getCategoryEntity(id));
     }
 
     // UPDATE CATEGORY
     @Transactional
     public CategoryResponse updateCategory(
             Long id,
-            CategoryRequest request) {
+            CategoryRequest request
+    ) {
 
         Category category = getCategoryEntity(id);
 
@@ -119,21 +152,19 @@ public class CategoryService {
             category.setActive(request.getActive());
         }
 
-        Category updatedCategory = categoryRepository.save(category);
-
-        return mapToResponse(updatedCategory);
+        return mapToResponse(categoryRepository.save(category));
     }
 
     // UPLOAD / REPLACE CATEGORY IMAGE
     @Transactional
     public CategoryResponse uploadCategoryImage(
             Long id,
-            MultipartFile image) {
+            MultipartFile image
+    ) {
 
         validateImage(image);
 
         Category category = getCategoryEntity(id);
-
         String oldPublicId = category.getImagePublicId();
 
         try {
@@ -206,7 +237,8 @@ public class CategoryService {
     @Transactional
     public CategoryResponse updateCategoryStatus(
             Long id,
-            Boolean active) {
+            Boolean active
+    ) {
 
         if (active == null) {
             throw new ResponseStatusException(

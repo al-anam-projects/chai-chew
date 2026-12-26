@@ -1,0 +1,427 @@
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 72px;
+    background: #ffffff;
+    border-bottom: 1px solid #eee9e2;
+    box-shadow: 0 3px 14px rgba(50, 35, 20, 0.045);
+}
+
+.topbarInner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.iconButton,
+.closeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    color: #382719;
+    background: #f8f5f0;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.iconButton:hover,
+.closeButton:hover {
+    color: #ffffff;
+    background: #8a542d;
+}
+
+.brand {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    color: #382719;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transform: translateX(-50%);
+}
+
+.brandIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    color: #ffffff;
+    background: #8a542d;
+    border-radius: 11px;
+}
+
+.brandText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.brandName {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    line-height: 1;
+}
+
+.brandSubtitle {
+    color: #94765e;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* Drawer backdrop */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(25, 19, 14, 0.48);
+    backdrop-filter: blur(2px);
+}
+
+/* Side drawer */
+.drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1101;
+    display: flex;
+    flex-direction: column;
+    width: 340px;
+    max-width: 88vw;
+    padding: 25px 21px 18px;
+    overflow-y: auto;
+    background: #ffffff;
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.12);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+        transform 0.28s ease,
+        visibility 0.28s ease;
+}
+
+.drawerOpen {
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.drawerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eee9e2;
+}
+
+.drawerBrand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.drawerLogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    color: #ffffff;
+    background: #8a542d;
+    border-radius: 13px;
+}
+
+.drawerBrand h2 {
+    margin: 0;
+    color: #382719;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+}
+
+.drawerBrand p {
+    margin: 4px 0 0;
+    color: #947e6b;
+    font-size: 11px;
+}
+
+.closeButton {
+    width: 38px;
+    height: 38px;
+}
+
+/* Profile */
+.profileCard {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 22px 0 26px;
+    padding: 16px;
+    background: #faf6f0;
+    border: 1px solid #f0e8dc;
+    border-radius: 15px;
+}
+
+.profileAvatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 47px;
+    height: 47px;
+    color: #8a542d;
+    background: #efe2d2;
+    border-radius: 50%;
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.profileLabel {
+    color: #947e6b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.profileInfo strong {
+    overflow: hidden;
+    color: #382719;
+    font-size: 15px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profileStatus {
+    color: #8a806f;
+    font-size: 11px;
+}
+
+/* Navigation */
+.menuSection {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sectionTitle {
+    margin: 0 0 9px 9px;
+    color: #a39483;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.menuItem {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 49px;
+    padding: 0 13px;
+    color: #514334;
+    background: transparent;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.menuItem span {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.menuItem > svg:first-child {
+    color: #98704b;
+}
+
+.menuItem > svg:last-child {
+    color: #b6a897;
+}
+
+.menuItem:hover {
+    color: #80502c;
+    background: #f8f2e9;
+}
+
+/* Drawer footer */
+.drawerFooter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.loginButton,
+.logoutButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 47px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.loginButton {
+    color: #ffffff;
+    background: #8a542d;
+    border: 1px solid #8a542d;
+}
+
+.loginButton:hover {
+    background: #704323;
+}
+
+.logoutButton {
+    color: #b43d35;
+    background: #fff5f3;
+    border: 1px solid #f3ded9;
+}
+
+.logoutButton:hover {
+    background: #fbe7e3;
+}
+
+.footerText {
+    margin: 12px 0 0;
+    color: #a99b8c;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .topbar {
+        height: 66px;
+    }
+
+    .topbarInner {
+        padding: 0 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .topbar {
+        height: 61px;
+    }
+
+    .topbarInner {
+        padding: 0 15px;
+    }
+
+    .iconButton {
+        width: 39px;
+        height: 39px;
+        border-radius: 11px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brandIcon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+    }
+
+    .brandName {
+        font-size: 16px;
+        letter-spacing: 1.2px;
+    }
+
+    .brandSubtitle {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .drawer {
+        width: 310px;
+        padding: 20px 17px 15px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+    .topbarInner {
+        padding: 0 10px;
+    }
+
+    .brand {
+        gap: 5px;
+    }
+
+    .brandIcon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .brandName {
+        font-size: 14px;
+    }
+
+    .brandSubtitle {
+        font-size: 6px;
+    }
+
+    .iconButton {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+.cartIconButton {
+    position: relative;
+}
+
+.cartBadge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #a64f32;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    border: 2px solid #fffaf5;
+}

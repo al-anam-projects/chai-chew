@@ -9,16 +9,23 @@ const apiService = axios.create({
     timeout: 30000,
 });
 
-// Request interceptor – attach JWT and handle FormData
+// Attach the correct token
 apiService.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem("token");
+        const isCustomerRequest =
+            config.url?.includes("/customer/") ||
+            config.url?.includes("/public/");
+
+        const token = isCustomerRequest
+            ? localStorage.getItem("customerToken")
+            : localStorage.getItem("token");
 
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
+        } else {
+            delete config.headers.Authorization;
         }
 
-        // Allow the browser to set multipart boundary automatically
         if (config.data instanceof FormData) {
             delete config.headers["Content-Type"];
 
@@ -32,16 +39,32 @@ apiService.interceptors.request.use(
     (error) => Promise.reject(error)
 );
 
-// Response interceptor – common error handling
+// Common error handling
 apiService.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response?.status === 401) {
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
+            const isCustomerRequest =
+                error.config?.url?.includes("/customer/");
 
-            if (window.location.pathname !== "/admin/login") {
-                window.location.href = "/admin/login";
+            if (isCustomerRequest) {
+                localStorage.removeItem("customerToken");
+                localStorage.removeItem("customerName");
+                localStorage.removeItem("customerPhone");
+
+                if (
+                    window.location.pathname.startsWith("/customer") &&
+                    window.location.pathname !== "/customer/login"
+                ) {
+                    window.location.href = "/customer/login";
+                }
+            } else {
+                localStorage.removeItem("token");
+                localStorage.removeItem("user");
+
+                if (window.location.pathname !== "/admin/login") {
+                    window.location.href = "/admin/login";
+                }
             }
         }
 

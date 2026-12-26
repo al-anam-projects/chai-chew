@@ -1,298 +1,747 @@
 
+/* =========================================
+   SIDEBAR MAIN
+========================================= */
+
 .sidebar {
     position: fixed;
-    top: 18px;
-    left: 18px;
-    bottom: 18px;
-    width: 265px;
-    height: auto;
-    background: #251b17;
-    color: #f5eee9;
+    top: 16px;
+    left: 16px;
+    bottom: 16px;
+
+    width: 285px;
+    height: calc(100dvh - 32px);
+
     display: flex;
     flex-direction: column;
+
+    background: #241914;
+    color: #f8f1eb;
+
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 22px;
+
+    padding: 23px 16px 14px;
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 45px rgba(40, 25, 16, 0.20);
+
     z-index: 1000;
-    overflow-y: auto;
-    overflow-x: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    box-shadow: 0 12px 40px rgba(37, 27, 23, 0.22);
+    font-family: inherit;
 }
 
-/* Brand */
+/* =========================================
+   BRAND
+========================================= */
+
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 24px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
+    gap: 13px;
 
-.brandIcon {
-    width: 43px;
-    height: 43px;
-    border-radius: 13px;
-    background: #a66a3f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+    padding: 2px 8px 21px;
     flex-shrink: 0;
 }
 
-.brandText {
+.brandIcon {
+    width: 49px;
+    height: 49px;
+
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #bd8154, #92552f);
+    color: #ffffff;
+
+    border-radius: 15px;
+    flex-shrink: 0;
+
+    box-shadow: 0 6px 15px rgba(166, 106, 63, 0.22);
 }
 
-.brandName {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #fff;
+.brandText h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: 1.4px;
+
+    color: #ffffff;
 }
 
-.brandSubtitle {
-    font-size: 10px;
-    color: #bca99d;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+.brandText span {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.45px;
+
+    color: #bda99b;
 }
 
-/* User information */
+/* =========================================
+   DIVIDER
+========================================= */
+
+.divider {
+    height: 1px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    margin: 0 7px 17px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   USER INFORMATION
+========================================= */
+
 .userInfo {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 16px 14px;
-    padding: 13px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 13px;
+
+    padding: 14px 11px;
+    margin-bottom: 20px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 15px;
+
+    flex-shrink: 0;
+    min-width: 0;
 }
 
 .userAvatar {
-    width: 39px;
-    height: 39px;
-    border-radius: 12px;
-    background: #a66a3f;
+    width: 43px;
+    height: 43px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+
+    border-radius: 13px;
+
+    background: rgba(166, 106, 63, 0.24);
+    color: #e3ad83;
+
     flex-shrink: 0;
 }
 
 .userDetails {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
     min-width: 0;
+    flex: 1;
 }
 
-.userName {
-    color: #fff;
+.userDetails h4 {
+    margin: 0;
+
     font-size: 13px;
+    font-weight: 750;
+
+    color: #ffffff;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.userDetails span {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 10px;
     font-weight: 600;
+
+    color: #c49b7d;
 }
 
-.userRole {
-    color: #bca99d;
-    font-size: 11px;
-    text-transform: capitalize;
+.onlineIndicator {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #66c68a;
+
+    box-shadow: 0 0 0 4px rgba(102, 198, 138, 0.12);
+
+    flex-shrink: 0;
 }
 
-/* Navigation */
+/* =========================================
+   NAVIGATION
+========================================= */
+
 .navigation {
     flex: 1;
-    padding: 5px 12px 20px;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 0 3px 15px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #70513e transparent;
+
+    overscroll-behavior: contain;
 }
 
-.navGroup {
-    margin-bottom: 7px;
+.navigation::-webkit-scrollbar {
+    width: 4px;
+}
+
+.navigation::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.navigation::-webkit-scrollbar-thumb {
+    background: #70513e;
+    border-radius: 10px;
+}
+
+.navigation::-webkit-scrollbar-thumb:hover {
+    background: #a66a3f;
+}
+
+/* =========================================
+   SECTION CAPTION
+========================================= */
+
+.sectionCaption {
+    display: block;
+
+    padding: 0 11px 11px;
+
+    color: #947e70;
+
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboardSection {
+    margin-bottom: 21px;
+}
+
+.dashboardItem {
+    width: 100%;
+    min-height: 57px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 10px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.055);
+    color: #e5d9d0;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.dashboardIcon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(166, 106, 63, 0.20);
+    color: #e0aa80;
+
+    flex-shrink: 0;
+}
+
+.dashboardItem:hover {
+    background: rgba(166, 106, 63, 0.20);
+    border-color: rgba(218, 164, 124, 0.25);
+    color: #ffffff;
+}
+
+.dashboardActive {
+    background: linear-gradient(110deg, #a66a3f, #8f552f);
+    border-color: rgba(255, 255, 255, 0.10);
+
+    color: #ffffff;
+
+    box-shadow: 0 6px 16px rgba(166, 106, 63, 0.20);
+}
+
+.dashboardActive .dashboardIcon {
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
+}
+
+/* =========================================
+   MENU GROUP
+========================================= */
+
+.menuGroup {
+    margin-bottom: 13px;
 }
 
 .groupButton {
     width: 100%;
+    min-height: 43px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 12px 11px;
+
+    gap: 8px;
+    padding: 10px 11px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
     background: transparent;
-    border: none;
-    border-radius: 10px;
-    color: #bca99d;
-    cursor: pointer;
+    color: #c1b0a5;
+
     font-family: inherit;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1px;
+
     text-align: left;
+    cursor: pointer;
+
     transition: all 0.2s ease;
 }
 
 .groupButton:hover {
-    background: rgba(255, 255, 255, 0.07);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.055);
+    color: #ffffff;
 }
 
-.groupButtonActive {
-    color: #e4a36f;
-}
-
-.groupLabel {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.groupIcon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.groupActive {
+    color: #e6b58f;
+    background: rgba(166, 106, 63, 0.09);
 }
 
 .chevron {
+    color: #9f8b7e;
+    flex-shrink: 0;
+
     transition: transform 0.25s ease;
 }
 
 .chevronOpen {
     transform: rotate(180deg);
+    color: #e2ae85;
 }
 
-/* Submenu */
-.submenu {
+/* =========================================
+   MENU ITEMS
+========================================= */
+
+.menuItems {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin: 5px 0 10px 14px;
-    padding-left: 13px;
-    border-left: 1px solid rgba(255, 255, 255, 0.13);
+    gap: 5px;
+
+    padding: 7px 0 3px;
 }
 
-.navLink {
+.menuItem {
+    width: 100%;
+    min-height: 45px;
+
     display: flex;
     align-items: center;
-    gap: 11px;
-    width: 100%;
-    padding: 10px 12px;
-    border: none;
-    border-radius: 9px;
+    gap: 12px;
+
+    padding: 9px 11px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
     background: transparent;
-    color: #c4b5aa;
-    text-decoration: none;
+    color: #c9bcb3;
+
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 550;
+
     text-align: left;
     cursor: pointer;
+
     transition: all 0.2s ease;
 }
 
-.navLink:hover {
-    background: rgba(255, 255, 255, 0.07);
-    color: #fff;
-    transform: translateX(3px);
-}
+.menuIcon {
+    width: 29px;
+    height: 29px;
 
-.navLinkActive {
-    background: linear-gradient(
-        90deg,
-        rgba(166, 106, 63, 0.35),
-        rgba(166, 106, 63, 0.12)
-    );
-    color: #f2b17d;
-    font-weight: 600;
-    box-shadow: inset 3px 0 0 #c88753;
-}
-
-.navLinkActive:hover {
-    background: rgba(166, 106, 63, 0.35);
-    color: #ffd0a8;
-}
-
-.navIcon {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-}
 
-/* Account section */
-.accountSection {
-    padding: 14px 12px 16px;
-    margin-top: auto;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.accountTitle {
-    padding: 0 11px 10px;
-    color: #8e7c70;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-}
-
-.logoutButton {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    width: 100%;
-    padding: 11px 12px;
-    margin-top: 5px;
-    border: none;
     border-radius: 9px;
-    background: transparent;
-    color: #d9a18c;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.045);
+    color: #a9907f;
+
+    flex-shrink: 0;
+
     transition: all 0.2s ease;
 }
 
-.logoutButton:hover {
-    background: rgba(220, 80, 65, 0.13);
-    color: #ffaaa0;
+.menuLabel {
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* Scrollbar */
-.sidebar::-webkit-scrollbar {
-    width: 4px;
+.menuItem:hover {
+    background: rgba(255, 255, 255, 0.065);
+    color: #ffffff;
+
+    transform: translateX(2px);
 }
 
-.sidebar::-webkit-scrollbar-track {
-    background: transparent;
+.menuItem:hover .menuIcon {
+    background: rgba(166, 106, 63, 0.20);
+    color: #e1b08b;
 }
 
-.sidebar::-webkit-scrollbar-thumb {
-    background: #594237;
-    border-radius: 10px;
+/* =========================================
+   ACTIVE MENU
+========================================= */
+
+.active {
+    background: linear-gradient(110deg, #a66a3f, #8f552f);
+    border-color: rgba(255, 255, 255, 0.09);
+
+    color: #ffffff;
+    font-weight: 750;
+
+    box-shadow: 0 5px 13px rgba(166, 106, 63, 0.18);
 }
 
-.sidebar::-webkit-scrollbar-thumb:hover {
-    background: #a66a3f;
+.active .menuIcon {
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
 }
 
-/* Responsive */
+.active:hover {
+    background: #b77b50;
+    color: #ffffff;
+}
+
+/* =========================================
+   ACCOUNT
+========================================= */
+
+.accountSection {
+    margin-top: 22px;
+    padding-top: 17px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.logout {
+    margin-top: 7px;
+    color: #e5a19a;
+}
+
+.logout .menuIcon {
+    background: rgba(210, 75, 65, 0.10);
+    color: #d98e84;
+}
+
+.logout:hover {
+    background: rgba(210, 75, 65, 0.13);
+    color: #ffb4aa;
+}
+
+.logout:hover .menuIcon {
+    background: rgba(210, 75, 65, 0.20);
+    color: #ffb4aa;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.sidebarFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 5px;
+
+    padding: 14px 8px 3px;
+    margin-top: 9px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+
+    flex-shrink: 0;
+}
+
+.footerBrand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #c29a7d;
+}
+
+.footerBrand svg {
+    color: #d29a6e;
+    flex-shrink: 0;
+}
+
+.footerBrand span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #b5a093;
+}
+
+.version {
+    font-size: 9px;
+    color: #89776b;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 265px;
+        padding: 19px 13px 12px;
+    }
+
+    .brandText h2 {
+        font-size: 18px;
+    }
+
+    .dashboardItem {
+        min-height: 53px;
+        font-size: 13px;
+    }
+
+    .menuItem {
+        min-height: 43px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
 @media (max-width: 768px) {
     .sidebar {
         left: 12px;
         top: 12px;
         bottom: 12px;
-        width: 245px;
+
+        width: 265px;
+        height: calc(100dvh - 24px);
+
+        border-radius: 19px;
+    }
+
+    .navigation {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .menuItem,
+    .groupButton,
+    .dashboardItem {
+        min-height: 44px;
     }
 }
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 480px) {
     .sidebar {
         left: 8px;
         top: 8px;
         bottom: 8px;
-        width: 220px;
+
+        width: min(285px, calc(100vw - 24px));
+        height: calc(100dvh - 16px);
+
+        padding: 16px 11px 10px;
+
+        border-radius: 17px;
+    }
+
+    .brand {
+        gap: 10px;
+        padding-left: 5px;
+        padding-bottom: 17px;
+    }
+
+    .brandIcon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+
+    .brandText h2 {
+        font-size: 16px;
+    }
+
+    .brandText span {
+        font-size: 8px;
+    }
+
+    .userInfo {
+        padding: 10px 8px;
+        margin-bottom: 15px;
+    }
+
+    .userAvatar {
+        width: 39px;
+        height: 39px;
+    }
+
+    .dashboardItem {
+        min-height: 48px;
+        font-size: 12px;
+    }
+
+    .dashboardIcon {
+        width: 33px;
+        height: 33px;
+    }
+
+    .groupButton {
+        min-height: 42px;
+        font-size: 9px;
+    }
+
+    .menuItem {
+        gap: 9px;
+
+        min-height: 44px;
+        padding: 7px 8px;
+
+        font-size: 11px;
+    }
+
+    .menuIcon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .sidebarFooter {
+        padding-top: 11px;
+    }
+
+    .footerBrand span {
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
+@media (max-height: 650px) {
+    .sidebar {
+        padding-top: 12px;
+        padding-bottom: 9px;
+    }
+
+    .brand {
+        padding-bottom: 12px;
+    }
+
+    .brandIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .divider {
+        margin-bottom: 11px;
+    }
+
+    .userInfo {
+        padding: 9px;
+        margin-bottom: 11px;
+    }
+
+    .dashboardSection {
+        margin-bottom: 12px;
+    }
+
+    .menuGroup {
+        margin-bottom: 7px;
+    }
+
+    .groupButton {
+        min-height: 37px;
+    }
+
+    .menuItem {
+        min-height: 39px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .accountSection {
+        margin-top: 12px;
+        padding-top: 11px;
+    }
+
+    .sidebarFooter {
+        padding-top: 9px;
+        margin-top: 5px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.sidebar button:focus-visible {
+    outline: 2px solid #e5ad81;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar *,
+    .sidebar *::before,
+    .sidebar *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }

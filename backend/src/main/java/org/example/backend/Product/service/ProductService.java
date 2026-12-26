@@ -17,6 +17,11 @@ import jakarta.transaction.Transactional;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,7 +31,6 @@ import java.math.RoundingMode;
 
 import java.time.LocalDateTime;
 
-import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -52,6 +56,35 @@ public class ProductService {
             "tea-shop/products/third";
 
     private static final long MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+
+    // =========================================
+    // PAGINATION
+    // =========================================
+
+    private Pageable createPageable(int page, int size) {
+
+        if (page < 0) {
+            throw new IllegalArgumentException(
+                    "Page number cannot be negative"
+            );
+        }
+
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException(
+                    "Page size must be between 1 and 100"
+            );
+        }
+
+        return PageRequest.of(
+                page,
+                size,
+                Sort.by(
+                        Sort.Order.asc("displayOrder"),
+                        Sort.Order.asc("id")
+                )
+        );
+    }
 
 
     // CREATE PRODUCT
@@ -80,30 +113,73 @@ public class ProductService {
     }
 
 
+    // =========================================
     // GET ALL PRODUCTS - ADMIN
+    // =========================================
 
-    public List<ProductResponse> getAllProducts() {
+    public Page<ProductResponse> getAllProducts(int page, int size) {
 
-        return productRepository.findAllByOrderByDisplayOrderAsc()
-                .stream()
-                .map(this::mapAdminResponse)
-                .toList();
+        Page<Product> products = productRepository.findAll(
+                createPageable(page, size)
+        );
+
+        return products.map(this::mapAdminResponse);
     }
 
 
+    // =========================================
     // GET PRODUCTS BY CATEGORY - ADMIN
+    // =========================================
 
-    public List<ProductResponse> getProductsByCategory(Long categoryId) {
+    public Page<ProductResponse> getProductsByCategory(
+            Long categoryId,
+            int page,
+            int size) {
 
         if (!categoryRepository.existsById(categoryId)) {
             throw new IllegalArgumentException("Category not found");
         }
 
-        return productRepository
-                .findByCategoryIdOrderByDisplayOrderAsc(categoryId)
-                .stream()
-                .map(this::mapAdminResponse)
-                .toList();
+        Page<Product> products = productRepository.findByCategoryId(
+                categoryId,
+                createPageable(page, size)
+        );
+
+        return products.map(this::mapAdminResponse);
+    }
+
+
+    // =========================================
+    // GET ACTIVE PRODUCTS - ADMIN
+    // =========================================
+
+    public Page<ProductResponse> getActiveProducts(
+            int page,
+            int size) {
+
+        Page<Product> products = productRepository.findByActiveTrue(
+                createPageable(page, size)
+        );
+
+        return products.map(this::mapAdminResponse);
+    }
+
+
+    // =========================================
+    // GET PRODUCTS BY STATUS - ADMIN
+    // =========================================
+
+    public Page<ProductResponse> getProductsByStatus(
+            Boolean active,
+            int page,
+            int size) {
+
+        Page<Product> products = productRepository.findByActive(
+                active,
+                createPageable(page, size)
+        );
+
+        return products.map(this::mapAdminResponse);
     }
 
 
@@ -117,22 +193,31 @@ public class ProductService {
     }
 
 
+    // =========================================
     // GET ACTIVE PRODUCTS - CUSTOMER
+    // =========================================
 
-    public List<CustomerProductResponse> getCustomerProducts() {
+    public Page<CustomerProductResponse> getCustomerProducts(
+            int page,
+            int size) {
 
-        return productRepository
-                .findByActiveTrueAndAvailableTrueOrderByDisplayOrderAsc()
-                .stream()
-                .map(this::mapCustomerResponse)
-                .toList();
+        Page<Product> products =
+                productRepository.findByActiveTrueAndAvailableTrue(
+                        createPageable(page, size)
+                );
+
+        return products.map(this::mapCustomerResponse);
     }
 
 
+    // =========================================
     // GET CUSTOMER PRODUCTS BY CATEGORY
+    // =========================================
 
-    public List<CustomerProductResponse> getCustomerProductsByCategory(
-            Long categoryId) {
+    public Page<CustomerProductResponse> getCustomerProductsByCategory(
+            Long categoryId,
+            int page,
+            int size) {
 
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() ->
@@ -144,13 +229,14 @@ public class ProductService {
             );
         }
 
-        return productRepository
-                .findByCategoryIdAndActiveTrueAndAvailableTrueOrderByDisplayOrderAsc(
-                        categoryId
-                )
-                .stream()
-                .map(this::mapCustomerResponse)
-                .toList();
+        Page<Product> products =
+                productRepository
+                        .findByCategoryIdAndActiveTrueAndAvailableTrue(
+                                categoryId,
+                                createPageable(page, size)
+                        );
+
+        return products.map(this::mapCustomerResponse);
     }
 
 
@@ -186,8 +272,6 @@ public class ProductService {
     // MAIN IMAGE
     // =========================================
 
-    // UPLOAD / REPLACE MAIN IMAGE
-
     public ProductResponse uploadMainImage(
             Long productId,
             MultipartFile image) {
@@ -202,8 +286,6 @@ public class ProductService {
         );
     }
 
-
-    // DELETE MAIN IMAGE
 
     public ProductResponse deleteMainImage(Long productId) {
 
@@ -220,8 +302,6 @@ public class ProductService {
     // SECOND IMAGE
     // =========================================
 
-    // UPLOAD / REPLACE SECOND IMAGE
-
     public ProductResponse uploadSecondImage(
             Long productId,
             MultipartFile image) {
@@ -236,8 +316,6 @@ public class ProductService {
         );
     }
 
-
-    // DELETE SECOND IMAGE
 
     public ProductResponse deleteSecondImage(Long productId) {
 
@@ -254,8 +332,6 @@ public class ProductService {
     // THIRD IMAGE
     // =========================================
 
-    // UPLOAD / REPLACE THIRD IMAGE
-
     public ProductResponse uploadThirdImage(
             Long productId,
             MultipartFile image) {
@@ -270,8 +346,6 @@ public class ProductService {
         );
     }
 
-
-    // DELETE THIRD IMAGE
 
     public ProductResponse deleteThirdImage(Long productId) {
 
@@ -644,19 +718,13 @@ public class ProductService {
 
                 .discountActive(isDiscountActive(product))
 
-                // MAIN IMAGE
-
                 .mainImageUrl(product.getMainImageUrl())
 
                 .mainImagePublicId(product.getMainImagePublicId())
 
-                // SECOND IMAGE
-
                 .secondImageUrl(product.getSecondImageUrl())
 
                 .secondImagePublicId(product.getSecondImagePublicId())
-
-                // THIRD IMAGE
 
                 .thirdImageUrl(product.getThirdImageUrl())
 
@@ -722,15 +790,9 @@ public class ProductService {
                         discountActive ? product.getDiscountValue() : null
                 )
 
-                // MAIN IMAGE
-
                 .mainImageUrl(product.getMainImageUrl())
 
-                // SECOND IMAGE
-
                 .secondImageUrl(product.getSecondImageUrl())
-
-                // THIRD IMAGE
 
                 .thirdImageUrl(product.getThirdImageUrl())
 

@@ -1,3 +1,4 @@
+
 package org.example.backend.auth.filter;
 
 import jakarta.servlet.FilterChain;
@@ -5,6 +6,10 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import org.example.backend.Customer.entity.Customer;
+import org.example.backend.Customer.repo.CustomerRepository;
+
+import org.example.backend.auth.CustomerUserDetails;
 import org.example.backend.auth.service.UserDetailService;
 import org.example.backend.auth.util.JwtUtils;
 
@@ -12,6 +17,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -22,20 +28,24 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtUtils jwtUtils;
     private final UserDetailService userDetailService;
+    private final CustomerRepository customerRepository;
 
-    public JwtFilter(JwtUtils jwtUtils,
-                     UserDetailService userDetailService) {
-
+    public JwtFilter(
+            JwtUtils jwtUtils,
+            UserDetailService userDetailService,
+            CustomerRepository customerRepository
+    ) {
         this.jwtUtils = jwtUtils;
         this.userDetailService = userDetailService;
+        this.customerRepository = customerRepository;
     }
 
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,
-            FilterChain filterChain)
-            throws ServletException, IOException {
+            FilterChain filterChain
+    ) throws ServletException, IOException {
 
         String authHeader = request.getHeader("Authorization");
 
@@ -48,37 +58,122 @@ public class JwtFilter extends OncePerRequestFilter {
 
         try {
 
-            String userId = jwtUtils.extractUser(token);
-
             if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                UserDetails userDetails =
-                        userDetailService.loadUserById(Long.valueOf(userId));
+                // Verify token signature and expiration before trusting claims.
+                if (jwtUtils.isTokenExpired(token)) {
+                    SecurityContextHolder.clearContext();
+                    filterChain.doFilter(request, response);
+                    return;
+                }
 
-                if (jwtUtils.validation(token)) {
+                String accountType = jwtUtils.extractAccountType(token);
 
-                    UsernamePasswordAuthenticationToken authToken =
-                            new UsernamePasswordAuthenticationToken(
-                                    userDetails,
-                                    null,
-                                    userDetails.getAuthorities()
-                            );
+                if ("CUSTOMER".equals(accountType)) {
 
-                    authToken.setDetails(
-                            new WebAuthenticationDetailsSource()
-                                    .buildDetails(request)
-                    );
+                    authenticateCustomer(token, request);
 
-                    SecurityContextHolder.getContext()
-                            .setAuthentication(authToken);
+                } else if ("ADMIN".equals(accountType)) {
+
+                    authenticateAdmin(token, request);
+
+                } else {
+
+                    // Reject unknown account types.
+                    SecurityContextHolder.clearContext();
                 }
             }
 
-        }catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+
             SecurityContextHolder.clearContext();
         }
 
         filterChain.doFilter(request, response);
+    }
+
+
+    // CUSTOMER AUTHENTICATION
+    private void authenticateCustomer(
+            String token,
+            HttpServletRequest request
+    ) {
+
+        Long customerId = Long.valueOf(
+                jwtUtils.extractUser(token)
+        );
+
+        Customer customer = customerRepository
+                .findByIdAndActiveTrue(customerId)
+                .orElse(null);
+
+        if (customer == null) {
+            return;
+        }
+
+        // Only CUSTOMER role is allowed through customer authentication.
+        if (!"CUSTOMER".equals(customer.getRole())) {
+            return;
+        }
+
+        CustomerUserDetails customerDetails =
+                new CustomerUserDetails(customer);
+
+        if (!customerDetails.isEnabled()) {
+            return;
+        }
+
+        UsernamePasswordAuthenticationToken authentication =
+                new UsernamePasswordAuthenticationToken(
+                        customerDetails,
+                        null,
+                        customerDetails.getAuthorities()
+                );
+
+        authentication.setDetails(
+                new WebAuthenticationDetailsSource()
+                        .buildDetails(request)
+        );
+
+        SecurityContextHolder.getContext()
+                .setAuthentication(authentication);
+    }
+
+
+    // ADMIN / SUBADMIN AUTHENTICATION
+    private void authenticateAdmin(
+            String token,
+            HttpServletRequest request
+    ) {
+
+        if (!jwtUtils.validation(token)) {
+            return;
+        }
+
+        Long userId = Long.valueOf(
+                jwtUtils.extractUser(token)
+        );
+
+        UserDetails userDetails =
+                userDetailService.loadUserById(userId);
+
+        if (userDetails == null || !userDetails.isEnabled()) {
+            return;
+        }
+
+        UsernamePasswordAuthenticationToken authentication =
+                new UsernamePasswordAuthenticationToken(
+                        userDetails,
+                        null,
+                        userDetails.getAuthorities()
+                );
+
+        authentication.setDetails(
+                new WebAuthenticationDetailsSource()
+                        .buildDetails(request)
+        );
+
+        SecurityContextHolder.getContext()
+                .setAuthentication(authentication);
     }
 }

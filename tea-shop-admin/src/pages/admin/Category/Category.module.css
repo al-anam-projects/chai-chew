@@ -1,0 +1,869 @@
+
+.page {
+    width: 100%;
+    min-height: 100%;
+    padding: 26px;
+    color: #30231d;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.page * {
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: clamp(22px, 2vw, 29px);
+    font-weight: 750;
+}
+
+.header p {
+    margin: 7px 0 0;
+    color: #88796f;
+    font-size: 14px;
+}
+
+.addButton,
+.saveButton {
+    border: none;
+    background: #8b5738;
+    color: white;
+    border-radius: 9px;
+    padding: 12px 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.addButton:hover,
+.saveButton:hover {
+    background: #70432b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.statCard {
+    background: #fff;
+    border: 1px solid #eee5de;
+    border-radius: 13px;
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.statCard span {
+    color: #88796f;
+    font-size: 13px;
+}
+
+.statCard strong {
+    font-size: 25px;
+    color: #38271e;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    align-items: center;
+}
+
+.searchBox {
+    flex: 1;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px;
+    height: 45px;
+    border: 1px solid #e7dcd3;
+    background: white;
+    border-radius: 9px;
+    color: #8b7568;
+}
+
+.searchBox input {
+    border: none;
+    outline: none;
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    font-size: 14px;
+    background: transparent;
+    color: #30231d;
+}
+
+.searchBox button {
+    border: none;
+    background: transparent;
+    color: #8b7568;
+    cursor: pointer;
+    display: flex;
+}
+
+.filterSelect {
+    height: 45px;
+    padding: 0 12px;
+    border: 1px solid #e7dcd3;
+    background: white;
+    border-radius: 9px;
+    color: #49372c;
+    font-size: 13px;
+    outline: none;
+}
+
+.refreshButton {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e7dcd3;
+    background: white;
+    border-radius: 9px;
+    color: #805238;
+    cursor: pointer;
+}
+
+.refreshButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.categoryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.categoryCard {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #eee5de;
+    background: white;
+    border-radius: 13px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.categoryCard:hover {
+    box-shadow: 0 7px 22px rgba(65, 43, 29, 0.09);
+    transform: translateY(-2px);
+}
+
+.imageWrapper {
+    position: relative;
+    height: 190px;
+    background: #f4eee9;
+    overflow: hidden;
+}
+
+.categoryImage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.imagePlaceholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: #aa9586;
+}
+
+.imagePlaceholder span {
+    font-size: 12px;
+}
+
+.status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.active {
+    color: #267345;
+    background: #e4f5e9;
+}
+
+.inactive {
+    color: #9a4841;
+    background: #fae9e6;
+}
+
+.cardContent {
+    padding: 15px;
+}
+
+.cardTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cardTitle h3 {
+    margin: 0;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.cardTitle span {
+    font-size: 12px;
+    color: #9b887b;
+    white-space: nowrap;
+}
+
+.description {
+    min-height: 38px;
+    margin: 9px 0 15px;
+    color: #88796f;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cardActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.editButton,
+.statusButton,
+.deleteImageButton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.editButton {
+    border: 1px solid #e5d6ca;
+    background: #f8f1eb;
+    color: #805238;
+}
+
+.statusButton {
+    border: 1px solid #e8e0da;
+    background: white;
+    color: #655348;
+}
+
+.deleteImageButton {
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #a44d43;
+}
+
+.pagination {
+    margin-top: 25px;
+    padding: 17px;
+    border: 1px solid #eee5de;
+    border-radius: 11px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.paginationInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #4a382d;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.paginationInfo span {
+    color: #99877a;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.paginationControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pageButton,
+.pageNumber {
+    min-width: 35px;
+    height: 35px;
+    border: 1px solid #e8ddd5;
+    border-radius: 7px;
+    background: white;
+    color: #684b38;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.pageButton {
+    padding: 0 10px;
+}
+
+.pageButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.currentPage {
+    background: #8b5738;
+    color: white;
+    border-color: #8b5738;
+}
+
+.loading,
+.empty {
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: #927e70;
+    text-align: center;
+}
+
+.empty h3 {
+    margin: 0;
+    color: #49372c;
+    font-size: 18px;
+}
+
+.empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.toast {
+    padding: 12px 15px;
+    margin-bottom: 17px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.toastSuccess {
+    background: #e8f6ec;
+    color: #267345;
+}
+
+.toastError {
+    background: #fbe9e6;
+    color: #a33e36;
+}
+
+/* MODAL */
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 20px;
+    background: rgba(29, 21, 17, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, 0.2);
+}
+
+.modalHeader {
+    padding: 21px 23px;
+    border-bottom: 1px solid #eee5de;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.modalHeader h2 {
+    margin: 0;
+    color: #39281f;
+    font-size: 20px;
+}
+
+.modalHeader p {
+    margin: 6px 0 0;
+    color: #968477;
+    font-size: 12px;
+}
+
+.closeButton {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 8px;
+    background: #f5efea;
+    color: #735440;
+    cursor: pointer;
+}
+
+.modalBody {
+    padding: 22px 23px;
+}
+
+.formGroup {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.formGroup > label {
+    color: #4b382d;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.formGroup > label span {
+    margin-left: 4px;
+    color: #c04b40;
+}
+
+.formGroup input:not([type="checkbox"]),
+.formGroup textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #e6dcd4;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #39281f;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    border-color: #a66a43;
+    box-shadow: 0 0 0 3px rgba(166, 106, 67, 0.1);
+}
+
+.formGroup textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.fieldError {
+    color: #bd4038;
+    font-size: 12px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.checkboxLabel {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #4b382d;
+    font-size: 13px;
+}
+
+.checkboxLabel input {
+    width: 17px;
+    height: 17px;
+    accent-color: #8b5738;
+}
+
+.uploadArea {
+    min-height: 155px;
+    border: 1px dashed #d6c2b3;
+    border-radius: 10px;
+    background: #fcfaf8;
+    overflow: hidden;
+}
+
+.uploadButton {
+    width: 100%;
+    min-height: 155px;
+    border: none;
+    background: transparent;
+    color: #947763;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.uploadButton strong {
+    color: #694a36;
+    font-size: 14px;
+}
+
+.uploadButton span {
+    font-size: 11px;
+}
+
+.previewBox {
+    position: relative;
+    width: 100%;
+    min-height: 155px;
+    max-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.previewBox img {
+    max-width: 100%;
+    max-height: 235px;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.previewBox button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 9px;
+    background: rgba(45, 30, 22, 0.85);
+    color: white;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.modalFooter {
+    padding: 16px 23px;
+    border-top: 1px solid #eee5de;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.cancelButton {
+    padding: 10px 16px;
+    border: 1px solid #e4d9d0;
+    border-radius: 8px;
+    background: white;
+    color: #6d594c;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.saveButton {
+    padding: 10px 17px;
+}
+
+.saveButton:disabled,
+.cancelButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .page {
+        padding: 21px;
+    }
+
+    .categoryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .imageWrapper {
+        height: 175px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .page {
+        padding: 14px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        margin-bottom: 18px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .addButton {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        margin-bottom: 15px;
+    }
+
+    .statCard {
+        padding: 11px 8px;
+        gap: 7px;
+        border-radius: 9px;
+    }
+
+    .statCard span {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    .statCard strong {
+        font-size: 20px;
+    }
+
+    .toolbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 9px;
+    }
+
+    .searchBox {
+        grid-column: 1 / -1;
+        max-width: none;
+        height: 42px;
+    }
+
+    .filterSelect {
+        width: 100%;
+        height: 42px;
+    }
+
+    .refreshButton {
+        width: 42px;
+        height: 42px;
+    }
+
+    .categoryGrid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .imageWrapper {
+        height: 190px;
+    }
+
+    .cardContent {
+        padding: 13px;
+    }
+
+    .cardTitle h3 {
+        font-size: 16px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .pagination {
+        padding: 13px 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+    }
+
+    .paginationInfo {
+        text-align: center;
+    }
+
+    .paginationControls {
+        gap: 4px;
+    }
+
+    .pageButton {
+        padding: 0 7px;
+        font-size: 11px;
+    }
+
+    .pageNumber {
+        min-width: 31px;
+        height: 33px;
+    }
+
+    .modalOverlay {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .modal {
+        max-height: 94vh;
+        border-radius: 14px 14px 8px 8px;
+    }
+
+    .modalHeader {
+        padding: 17px;
+    }
+
+    .modalHeader h2 {
+        font-size: 18px;
+    }
+
+    .modalBody {
+        padding: 17px;
+    }
+
+    .formGroup {
+        gap: 7px;
+        margin-bottom: 14px;
+    }
+
+    .formGroup > label {
+        font-size: 12px;
+    }
+
+    .formGroup input:not([type="checkbox"]),
+    .formGroup textarea {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .formRow {
+        gap: 10px;
+    }
+
+    .uploadArea,
+    .uploadButton {
+        min-height: 135px;
+    }
+
+    .previewBox {
+        min-height: 135px;
+        max-height: 190px;
+    }
+
+    .previewBox img {
+        max-height: 170px;
+    }
+
+    .modalFooter {
+        padding: 13px 17px;
+    }
+
+    .cancelButton,
+    .saveButton {
+        flex: 1;
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .page {
+        padding: 10px;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    .statCard {
+        padding: 9px 5px;
+    }
+
+    .statCard span {
+        font-size: 9px;
+    }
+
+    .statCard strong {
+        font-size: 17px;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .paginationControls {
+        gap: 3px;
+    }
+
+    .pageButton {
+        min-width: 29px;
+        padding: 0 5px;
+    }
+}

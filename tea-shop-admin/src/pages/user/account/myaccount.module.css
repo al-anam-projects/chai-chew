@@ -1,0 +1,578 @@
+
+.accountPage {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 22px 18px 145px;
+    color: #39271e;
+    box-sizing: border-box;
+}
+
+/* HEADING */
+
+.pageHeading {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    color: #a56a43;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.pageHeading h1 {
+    margin: 7px 0 4px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.pageHeading p {
+    margin: 0;
+    color: #8b786d;
+    font-size: 13px;
+}
+
+/* PROFILE */
+
+.profileCard {
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(125deg, #573626, #865438);
+    color: #fffaf4;
+    box-shadow: 0 8px 22px rgba(75, 43, 26, 0.13);
+}
+
+.profileTop {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profileInfo {
+    min-width: 0;
+}
+
+.memberLabel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #f4d7b6;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.profileInfo h2 {
+    margin: 5px 0;
+    font-size: 21px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.phoneInfo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #f2dfd1;
+    font-size: 13px;
+}
+
+.profileFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 19px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.17);
+    color: #f4d7b6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* SECTIONS */
+
+.section {
+    margin-top: 25px;
+}
+
+.sectionHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.sectionHeading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.sectionHeading span {
+    color: #9a887d;
+    font-size: 10px;
+}
+
+/* MENU ITEMS */
+
+.menuItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #f0e6dc;
+    border-radius: 15px;
+    background: #fffdfa;
+    color: #39271e;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menuItem:hover {
+    border-color: #d9b89c;
+    background: #fff9f1;
+    transform: translateY(-1px);
+}
+
+.menuIcon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+}
+
+.brownIcon {
+    color: #875638;
+    background: #f4e9dd;
+}
+
+.orangeIcon {
+    color: #b66b37;
+    background: #fff0df;
+}
+
+.greenIcon {
+    color: #54815b;
+    background: #eaf3e9;
+}
+
+.menuText {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menuText strong {
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.menuText span {
+    color: #96867c;
+    font-size: 11px;
+}
+
+.chevron {
+    flex-shrink: 0;
+    color: #a99588;
+}
+
+/* REWARDS */
+
+.rewardCard {
+    margin-top: 23px;
+    padding: 18px;
+    border: 1px solid #ecd9bd;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #fff7e9, #fffaf2);
+}
+
+.rewardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rewardIcon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #a66b32;
+    background: #f7e8cd;
+}
+
+.comingSoon {
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #f3e5ce;
+    color: #98612e;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.rewardCard h3 {
+    margin: 13px 0 6px;
+    font-size: 17px;
+}
+
+.rewardCard p {
+    margin: 0;
+    color: #887568;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.rewardFeatures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.rewardFeatures span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #93602f;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* VISIT SHOP */
+
+.visitCard {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 17px;
+    background: #f3eee8;
+}
+
+.visitIcon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #e7d9ca;
+    color: #805337;
+}
+
+.visitContent {
+    flex: 1;
+}
+
+.visitContent h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.visitContent p {
+    margin: 0;
+    color: #8d7a6d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.visitCoffee {
+    color: #a77b5c;
+    flex-shrink: 0;
+}
+
+/* LOGOUT */
+
+.logoutButton {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 23px;
+    padding: 14px;
+    border: 1px solid #f0d8d3;
+    border-radius: 14px;
+    background: #fff7f5;
+    color: #b34f42;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logoutButton:hover {
+    background: #fceae6;
+}
+
+.footerText {
+    margin: 20px 0 0;
+    text-align: center;
+    color: #b19c8c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+/* GUEST */
+
+.guestCard {
+    padding: 30px 20px;
+    border: 1px solid #efe3d8;
+    border-radius: 21px;
+    background: #fffdfa;
+    text-align: center;
+}
+
+.guestIcon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 21px;
+    background: #f3e9df;
+    color: #875638;
+}
+
+.guestCard h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.guestCard p {
+    max-width: 290px;
+    margin: 0 auto 20px;
+    color: #8d7b70;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.primaryButton,
+.secondaryButton {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.primaryButton {
+    border: none;
+    background: #67432f;
+    color: #fffaf5;
+}
+
+.primaryButton:hover {
+    background: #4e3022;
+}
+
+.secondaryButton {
+    margin-top: 10px;
+    border: 1px solid #eaded2;
+    background: #fffdfa;
+    color: #704a33;
+}
+
+.guestRewards {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    padding: 16px;
+    border-radius: 16px;
+    background: #fff5e8;
+    color: #a66b32;
+}
+
+.guestRewards > div {
+    flex: 1;
+}
+
+.guestRewards h3 {
+    margin: 0 0 4px;
+    color: #513827;
+    font-size: 13px;
+}
+
+.guestRewards p {
+    margin: 0;
+    color: #947e6d;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.guestRewards > span {
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* PIN MODAL */
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(36, 23, 16, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.pinModal {
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 23px;
+    border-radius: 21px;
+    background: #fffdfa;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.modalHeader h2 {
+    margin: 6px 0;
+    font-size: 22px;
+}
+
+.modalHeader p {
+    margin: 0;
+    color: #938075;
+    font-size: 12px;
+}
+
+.closeButton {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 11px;
+    background: #f3ece5;
+    color: #654832;
+    cursor: pointer;
+}
+
+.pinModal form {
+    display: flex;
+    flex-direction: column;
+}
+
+.pinModal label {
+    margin: 13px 0 7px;
+    color: #654832;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.pinInput {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #e9ded3;
+    border-radius: 12px;
+    background: #fff;
+    color: #9a765c;
+}
+
+.pinInput:focus-within {
+    border-color: #a77a59;
+}
+
+.pinInput input {
+    width: 100%;
+    height: 46px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #39271e;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.pinModal .primaryButton {
+    margin-top: 22px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .accountPage {
+        padding: 18px 14px 140px;
+    }
+
+    .pageHeading h1 {
+        font-size: 24px;
+    }
+
+    .profileCard {
+        padding: 17px;
+    }
+
+    .profileInfo h2 {
+        font-size: 18px;
+    }
+
+    .sectionHeading span {
+        font-size: 9px;
+    }
+
+    .menuItem {
+        padding: 12px 10px;
+    }
+
+    .rewardCard {
+        padding: 16px;
+    }
+
+    .pinModal {
+        padding: 19px;
+    }
+}

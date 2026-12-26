@@ -1,10 +1,12 @@
+
 package org.example.backend.Product.repo;
 
 import org.example.backend.Product.entity.Product;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
@@ -17,23 +19,32 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             Long id
     );
 
-    // Admin: Get all products
-    List<Product> findAllByOrderByDisplayOrderAsc();
+    // ADMIN: All products
+    // Use inherited findAll(Pageable) from JpaRepository.
 
-    // Admin: Get products by category
-    List<Product> findByCategoryIdOrderByDisplayOrderAsc(Long categoryId);
-
-    // Customer: Get active and available products
-    List<Product> findByActiveTrueAndAvailableTrueOrderByDisplayOrderAsc();
-
-    // Customer: Get active and available products by category
-    List<Product> findByCategoryIdAndActiveTrueAndAvailableTrueOrderByDisplayOrderAsc(
-            Long categoryId
+    // ADMIN: Products by category
+    Page<Product> findByCategoryId(
+            Long categoryId,
+            Pageable pageable
     );
 
-    // Admin: Get active products
-    List<Product> findByActiveTrueOrderByDisplayOrderAsc();
+    // CUSTOMER: Active and available products
+    Page<Product> findByActiveTrueAndAvailableTrue(
+            Pageable pageable
+    );
 
-    // Admin: Get products by active status
-    List<Product> findByActiveOrderByDisplayOrderAsc(Boolean active);
+    // CUSTOMER: Active and available products by category
+    Page<Product> findByCategoryIdAndActiveTrueAndAvailableTrue(
+            Long categoryId,
+            Pageable pageable
+    );
+
+    // ADMIN: Active products
+    Page<Product> findByActiveTrue(Pageable pageable);
+
+    // ADMIN: Products by active status
+    Page<Product> findByActive(
+            Boolean active,
+            Pageable pageable
+    );
 }

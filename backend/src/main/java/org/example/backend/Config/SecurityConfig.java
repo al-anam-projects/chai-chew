@@ -42,19 +42,21 @@ public class SecurityConfig {
 
     public SecurityConfig(
             UserDetailService userDetailService,
-            JwtFilter jwtFilter) {
-
+            JwtFilter jwtFilter
+    ) {
         this.userDetailService = userDetailService;
         this.jwtFilter = jwtFilter;
     }
 
-    // Password Encoder
+
+    // PASSWORD ENCODER
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // CORS Configuration
+
+    // CORS CONFIGURATION
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -62,8 +64,7 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
-                "http://127.0.0.1:5173",
-                "https://vylux-billing-software.vercel.app"
+                "http://127.0.0.1:5173"
         ));
 
         config.setAllowedMethods(List.of(
@@ -81,7 +82,9 @@ public class SecurityConfig {
                 "Accept"
         ));
 
-        config.setExposedHeaders(List.of("Authorization"));
+        config.setExposedHeaders(List.of(
+                "Authorization"
+        ));
 
         config.setAllowCredentials(true);
 
@@ -93,45 +96,61 @@ public class SecurityConfig {
         return source;
     }
 
-    // Security Filter Chain
+
+    // SECURITY FILTER CHAIN
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http)
-            throws Exception {
+    public SecurityFilterChain filterChain(
+            HttpSecurity http
+    ) throws Exception {
 
         http
                 .cors(cors ->
-                        cors.configurationSource(corsConfigurationSource())
+                        cors.configurationSource(
+                                corsConfigurationSource()
+                        )
                 )
 
                 .csrf(AbstractHttpConfigurer::disable)
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Allow browser preflight requests
+                        // Browser preflight requests
                         .requestMatchers(
                                 HttpMethod.OPTIONS,
                                 "/**"
                         ).permitAll()
+
+                        // Error endpoint
                         .requestMatchers("/error").permitAll()
 
-                        // Public login APIs only
+                        // PUBLIC ADMIN LOGIN
                         .requestMatchers(
                                 "/api/tea-shop/auth/login",
                                 "/api/tea-shop/auth/pin-auth"
                         ).permitAll()
 
-                        // All remaining APIs require authentication
+                        // PUBLIC CUSTOMER LOGIN
+                        .requestMatchers(
+                                "/api/tea-shop/customer/auth/login"
+                        ).permitAll()
+
+                        // PUBLIC CUSTOMER MENU
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/tea-shop/public/**"
+                        ).permitAll()
+
+                        // ALL OTHER ENDPOINTS REQUIRE AUTHENTICATION
                         .anyRequest().authenticated()
                 )
 
-                // JWT Stateless Authentication
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
                 );
 
-        // JWT Filter
+        // JWT FILTER
         http.addFilterBefore(
                 jwtFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -140,7 +159,8 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Authentication Manager
+
+    // AUTHENTICATION MANAGER
     @Bean
     public AuthenticationManager authenticationManager() {
 

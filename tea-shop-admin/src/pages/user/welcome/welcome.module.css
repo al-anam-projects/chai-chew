@@ -1,0 +1,1017 @@
+
+/* =========================================
+   GLOBAL PAGE
+========================================= */
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 0 7%;
+
+    color: #342319;
+    background: #fffaf5;
+
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+    box-sizing: border-box;
+}
+
+.backgroundGlow {
+    position: absolute;
+
+    width: 550px;
+    height: 550px;
+
+    top: 90px;
+    right: -180px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #f1dfcb 0%,
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 0;
+
+    border-bottom: 1px solid #f0e7df;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.logo {
+    width: 47px;
+    height: 47px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: #fff;
+    background: #75472c;
+
+    border-radius: 14px;
+}
+
+.brandText {
+    min-width: 0;
+}
+
+.brand h2 {
+    margin: 0;
+
+    font-size: 21px;
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+}
+
+.brandText span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #a58a76;
+
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+}
+
+.openStatus {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    padding: 9px 14px;
+
+    color: #568052;
+    background: #edf5e9;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.statusDot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #65a65d;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+
+    align-items: center;
+
+    gap: 50px;
+
+    min-height: 570px;
+
+    padding: 55px 0;
+}
+
+.heroContent {
+    width: 100%;
+    max-width: 530px;
+}
+
+.welcomeTag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    color: #98613d;
+    background: #f6ebdf;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+}
+
+.heroContent h1 {
+    margin: 24px 0 16px;
+
+    color: #302016;
+
+    font-size: clamp(42px, 5.5vw, 68px);
+    font-weight: 850;
+
+    line-height: 1.08;
+    letter-spacing: -3px;
+}
+
+.heroContent h1 span {
+    color: #a56a3e;
+}
+
+.description {
+    max-width: 430px;
+
+    color: #8e7c6e;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin: 0 0 28px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 330px;
+}
+
+.guestButton,
+.loginButton {
+    width: 100%;
+    min-height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.guestButton {
+    color: #fff;
+
+    background: #75472c;
+    border: 1px solid #75472c;
+
+    box-shadow: 0 8px 20px rgba(117, 71, 44, 0.17);
+}
+
+.guestButton span {
+    flex: 1;
+    text-align: center;
+}
+
+.buttonArrow {
+    flex-shrink: 0;
+}
+
+.guestButton:hover {
+    background: #57331e;
+    border-color: #57331e;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 11px 24px rgba(117, 71, 44, 0.22);
+}
+
+.loginButton {
+    color: #69452e;
+
+    background: #fff;
+    border: 1px solid #e8d9cb;
+}
+
+.loginButton:hover {
+    border-color: #a56a3e;
+    background: #fcf6f0;
+}
+
+.guestButton:focus-visible,
+.loginButton:focus-visible {
+    outline: 3px solid rgba(165, 106, 62, 0.35);
+    outline-offset: 3px;
+}
+
+.note {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 21px;
+
+    color: #a28f7f;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.note svg {
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   HERO IMAGE
+========================================= */
+
+.heroVisual {
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 430px;
+}
+
+.imageCircle {
+    width: min(100%, 410px);
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border: 12px solid #fff;
+    border-radius: 50%;
+
+    box-shadow: 0 20px 60px rgba(83, 52, 30, 0.14);
+}
+
+.imageCircle img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.floatingCard {
+    position: absolute;
+
+    left: 0;
+    bottom: 50px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 17px;
+
+    background: #fff;
+    border: 1px solid #f1e8df;
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px rgba(68, 43, 27, 0.12);
+}
+
+.floatingIcon {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: #a56a3e;
+    background: #f8eee5;
+
+    border-radius: 10px;
+}
+
+.floatingCard strong,
+.floatingCard div span {
+    display: block;
+    white-space: nowrap;
+}
+
+.floatingCard strong {
+    color: #453124;
+    font-size: 12px;
+}
+
+.floatingCard div span {
+    margin-top: 5px;
+
+    color: #a39487;
+    font-size: 10px;
+}
+
+.floatingLeaf {
+    position: absolute;
+
+    top: 45px;
+    right: 5px;
+
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    color: #688653;
+    background: #eef3e8;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.features {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 23px 0;
+
+    border-top: 1px solid #eee5dc;
+}
+
+.featureItem {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.featureIcon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: #9d663e;
+    background: #f6ebdf;
+
+    border-radius: 10px;
+}
+
+.featureItem strong,
+.featureItem small {
+    display: block;
+}
+
+.featureItem strong {
+    color: #483426;
+    font-size: 12px;
+}
+
+.featureItem small {
+    margin-top: 5px;
+
+    color: #a39284;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 17px 0;
+
+    color: #aa9a8e;
+
+    border-top: 1px solid #eee5dc;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   TABLET - LANDSCAPE
+   851px to 1100px
+========================================= */
+
+@media (min-width: 851px) and (max-width: 1100px) {
+
+    .page {
+        padding: 0 5%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.9fr;
+
+        gap: 25px;
+
+        min-height: 510px;
+    }
+
+    .heroContent h1 {
+        font-size: 54px;
+    }
+
+    .heroVisual {
+        min-height: 370px;
+    }
+
+    .imageCircle {
+        width: min(100%, 350px);
+    }
+
+    .floatingCard {
+        left: -5px;
+        bottom: 35px;
+    }
+
+    .features {
+        gap: 12px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET - PORTRAIT
+   651px to 850px
+========================================= */
+
+@media (min-width: 651px) and (max-width: 850px) {
+
+    .page {
+        padding: 0 5%;
+    }
+
+    .header {
+        padding: 20px 0;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.85fr;
+
+        gap: 20px;
+
+        min-height: 460px;
+
+        padding: 45px 0;
+    }
+
+    .welcomeTag {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .heroContent h1 {
+        font-size: clamp(39px, 5.3vw, 48px);
+        letter-spacing: -2px;
+    }
+
+    .description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .actions {
+        max-width: 300px;
+    }
+
+    .guestButton,
+    .loginButton {
+        min-height: 51px;
+        font-size: 12px;
+    }
+
+    .note {
+        font-size: 10px;
+    }
+
+    .heroVisual {
+        min-height: 330px;
+    }
+
+    .imageCircle {
+        width: min(100%, 285px);
+        border-width: 9px;
+    }
+
+    .floatingCard {
+        left: -8px;
+        bottom: 24px;
+
+        gap: 8px;
+
+        padding: 10px;
+    }
+
+    .floatingIcon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .floatingCard strong {
+        font-size: 10px;
+    }
+
+    .floatingCard div span {
+        font-size: 9px;
+    }
+
+    .floatingLeaf {
+        top: 12px;
+        right: 0;
+
+        width: 43px;
+        height: 43px;
+    }
+
+    .features {
+        gap: 12px;
+        padding: 20px 0;
+    }
+
+    .featureItem {
+        gap: 8px;
+    }
+
+    .featureIcon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .featureItem strong {
+        font-size: 10px;
+    }
+
+    .featureItem small {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+   381px to 650px
+========================================= */
+
+@media (max-width: 650px) {
+
+    .page {
+        padding: 0 20px;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+
+    .header {
+        padding: 16px 0;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .logo {
+        width: 41px;
+        height: 41px;
+
+        border-radius: 12px;
+    }
+
+    .logo svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .brand h2 {
+        font-size: 18px;
+    }
+
+    .brandText span {
+        font-size: 8px;
+        letter-spacing: 0.8px;
+    }
+
+    .openStatus {
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    /* HERO */
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+
+        gap: 20px;
+
+        min-height: auto;
+
+        padding: 38px 0 25px;
+    }
+
+    .heroContent {
+        max-width: 480px;
+        margin: 0 auto;
+
+        text-align: center;
+    }
+
+    .welcomeTag {
+        font-size: 9px;
+        padding: 8px 11px;
+    }
+
+    .heroContent h1 {
+        margin: 20px 0 13px;
+
+        font-size: clamp(39px, 9vw, 49px);
+
+        line-height: 1.1;
+        letter-spacing: -2px;
+    }
+
+    .description {
+        max-width: 400px;
+
+        margin: 0 auto 23px;
+
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* BUTTONS */
+
+    .actions {
+        width: 100%;
+        max-width: 100%;
+
+        gap: 11px;
+    }
+
+    .guestButton,
+    .loginButton {
+        min-height: 53px;
+
+        font-size: 13px;
+
+        border-radius: 11px;
+    }
+
+    .note {
+        justify-content: center;
+
+        margin-top: 16px;
+
+        font-size: 10px;
+    }
+
+    /* IMAGE */
+
+    .heroVisual {
+        width: 100%;
+
+        min-height: 285px;
+
+        margin-top: 5px;
+    }
+
+    .imageCircle {
+        width: min(70vw, 280px);
+
+        border-width: 9px;
+    }
+
+    .floatingCard {
+        left: 0;
+        bottom: 18px;
+
+        padding: 10px 12px;
+
+        gap: 8px;
+    }
+
+    .floatingIcon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .floatingCard strong {
+        font-size: 10px;
+    }
+
+    .floatingCard div span {
+        font-size: 9px;
+    }
+
+    .floatingLeaf {
+        top: 7px;
+        right: 5px;
+
+        width: 43px;
+        height: 43px;
+    }
+
+    /* FEATURES */
+
+    .features {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+        padding: 20px 0;
+    }
+
+    .featureItem {
+        gap: 12px;
+    }
+
+    .featureIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .featureItem strong {
+        font-size: 11px;
+    }
+
+    .featureItem small {
+        font-size: 10px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        padding: 15px 0;
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   320px to 380px
+========================================= */
+
+@media (max-width: 380px) {
+
+    .page {
+        padding: 0 15px;
+    }
+
+    .header {
+        padding: 14px 0;
+    }
+
+    .logo {
+        width: 37px;
+        height: 37px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand h2 {
+        font-size: 16px;
+    }
+
+    .brandText span {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+    .openStatus {
+        padding: 7px 9px;
+        gap: 6px;
+
+        font-size: 9px;
+    }
+
+    .hero {
+        padding-top: 32px;
+    }
+
+    .welcomeTag {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .heroContent h1 {
+        font-size: 37px;
+        letter-spacing: -1.8px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .guestButton,
+    .loginButton {
+        min-height: 50px;
+        font-size: 12px;
+    }
+
+    .note {
+        font-size: 9px;
+    }
+
+    .heroVisual {
+        min-height: 250px;
+    }
+
+    .imageCircle {
+        width: 225px;
+        border-width: 8px;
+    }
+
+    .floatingCard {
+        left: -2px;
+        bottom: 12px;
+
+        padding: 8px;
+    }
+
+    .floatingIcon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .floatingCard strong {
+        font-size: 9px;
+    }
+
+    .floatingCard div span {
+        font-size: 8px;
+    }
+
+    .floatingLeaf {
+        width: 38px;
+        height: 38px;
+    }
+
+    .features {
+        gap: 13px;
+    }
+
+    .footer {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =========================================
+   VERY SHORT SCREENS / LANDSCAPE PHONES
+========================================= */
+
+@media (max-height: 600px) and (min-width: 651px) {
+
+    .hero {
+        min-height: 390px;
+        padding: 25px 0;
+    }
+
+    .heroVisual {
+        min-height: 300px;
+    }
+
+    .imageCircle {
+        width: min(100%, 280px);
+    }
+
+    .features {
+        padding: 15px 0;
+    }
+
+}
