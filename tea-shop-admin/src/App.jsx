@@ -85,12 +85,13 @@ function App() {
             <Routes>
 
                 {/* =====================================
-                    DEFAULT PAGE
+                    DEFAULT WEBSITE ENTRY
+                    QR CODE / ROOT URL
                 ===================================== */}
 
                 <Route
                     path="/"
-                    element={<Navigate to="/admin/login" replace />}
+                    element={<Navigate to="/customer" replace />}
                 />
 
                 {/* =====================================
@@ -104,15 +105,22 @@ function App() {
 
                 {/* =====================================
                     ADMIN PAGES
+                    Protected by AdminLayout
                 ===================================== */}
 
                 <Route
                     path="/admin"
                     element={<AdminLayout />}
                 >
+
                     <Route
                         index
-                        element={<Navigate to="/admin/dashboard" replace />}
+                        element={
+                            <Navigate
+                                to="/admin/dashboard"
+                                replace
+                            />
+                        }
                     />
 
                     {/* DASHBOARD */}
@@ -180,6 +188,7 @@ function App() {
 
                 {/* =====================================
                     CUSTOMER WELCOME
+                    QR CODE DESTINATION
                 ===================================== */}
 
                 <Route
@@ -198,7 +207,7 @@ function App() {
 
                 {/* =====================================
                     CUSTOMER PAGES
-                    All pages use CustomerLayout
+                    CUSTOMER LAYOUT
                 ===================================== */}
 
                 <Route element={<CustomerLayout />}>
@@ -231,7 +240,7 @@ function App() {
                         element={<OrderConfirmation />}
                     />
 
-                    {/* MY ACCOUNT */}
+                    {/* CUSTOMER ACCOUNT */}
 
                     <Route
                         path="/customer/account"
@@ -245,19 +254,14 @@ function App() {
                         element={<MyOrders />}
                     />
 
-                    {/* ORDER TRACKING
-                        Uses the same My Orders page.
-                    */}
+                    {/* CURRENT ORDER TRACKING */}
 
                     <Route
                         path="/customer/orders/current"
                         element={<MyOrders />}
                     />
 
-                    {/* CUSTOMER ORDER HISTORY
-                        Logged-in customers see history
-                        inside MyOrders.
-                    */}
+                    {/* ORDER HISTORY */}
 
                     <Route
                         path="/customer/history"
@@ -290,11 +294,12 @@ function App() {
 
                 {/* =====================================
                     UNKNOWN URL
+                    REDIRECT TO CUSTOMER WELCOME
                 ===================================== */}
 
                 <Route
                     path="*"
-                    element={<Navigate to="/admin/login" replace />}
+                    element={<Navigate to="/customer" replace />}
                 />
 
             </Routes>
