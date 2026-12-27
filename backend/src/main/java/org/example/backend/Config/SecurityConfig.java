@@ -66,31 +66,44 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
+        // FRONTEND ALLOWED ORIGINS
+
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
-                "http://127.0.0.1:5173"
+                "http://127.0.0.1:5173",
+                "https://chai-chew-nine.vercel.app"
         ));
+
+        // ALLOWED HTTP METHODS
 
         config.setAllowedMethods(List.of(
                 "GET",
                 "POST",
                 "PUT",
-                "DELETE",
                 "PATCH",
+                "DELETE",
                 "OPTIONS"
         ));
 
+        // ALLOWED REQUEST HEADERS
+
         config.setAllowedHeaders(List.of(
-                "Authorization",
-                "Content-Type",
-                "Accept"
+                "*"
         ));
+
+        // EXPOSED RESPONSE HEADERS
 
         config.setExposedHeaders(List.of(
                 "Authorization"
         ));
 
+        // JWT / COOKIE CREDENTIAL SUPPORT
+
         config.setAllowCredentials(true);
+
+        // CACHE PREFLIGHT RESPONSE FOR 1 HOUR
+
+        config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
@@ -110,51 +123,69 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
+
+                // CORS
+
                 .cors(cors ->
                         cors.configurationSource(
                                 corsConfigurationSource()
                         )
                 )
 
+                // CSRF
+
                 .csrf(AbstractHttpConfigurer::disable)
+
+                // AUTHORIZATION
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Browser preflight requests
+                        // BROWSER PREFLIGHT REQUESTS
+
                         .requestMatchers(
                                 HttpMethod.OPTIONS,
                                 "/**"
                         ).permitAll()
 
-                        // Error endpoint
-                        .requestMatchers("/error").permitAll()
+                        // ERROR ENDPOINT
 
-                        // PUBLIC ADMIN LOGIN
+                        .requestMatchers(
+                                "/error"
+                        ).permitAll()
+
+                        // PUBLIC ADMIN AUTHENTICATION
+
                         .requestMatchers(
                                 "/api/tea-shop/auth/login",
                                 "/api/tea-shop/auth/pin-auth"
                         ).permitAll()
 
-                        // PUBLIC CUSTOMER LOGIN
+                        // PUBLIC CUSTOMER AUTHENTICATION
+
                         .requestMatchers(
                                 "/api/tea-shop/customer/auth/login"
                         ).permitAll()
 
                         // PUBLIC GUEST ORDER CREATION
+
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/tea-shop/public/orders"
                         ).permitAll()
 
-                        // PUBLIC MENU AND ORDER TRACKING
+                        // PUBLIC CUSTOMER MENU AND TRACKING
+
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/tea-shop/public/**"
                         ).permitAll()
 
-                        // ALL OTHER ENDPOINTS REQUIRE AUTHENTICATION
+                        // ALL REMAINING ENDPOINTS REQUIRE AUTHENTICATION
+
                         .anyRequest().authenticated()
                 )
+
+                // STATELESS JWT AUTHENTICATION
 
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
@@ -162,7 +193,10 @@ public class SecurityConfig {
                         )
                 );
 
+        // =====================================
         // JWT FILTER
+        // =====================================
+
         http.addFilterBefore(
                 jwtFilter,
                 UsernamePasswordAuthenticationFilter.class
