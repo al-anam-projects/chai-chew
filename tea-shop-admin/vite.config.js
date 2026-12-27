@@ -11,8 +11,6 @@ export default defineConfig({
             registerType: 'autoUpdate',
 
             includeAssets: [
-                'favicon.ico',
-                'apple-touch-icon.png',
                 'chai-chew.png',
             ],
 
