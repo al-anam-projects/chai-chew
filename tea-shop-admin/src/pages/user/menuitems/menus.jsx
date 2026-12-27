@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+
 import {
     ArrowLeft,
     ChevronRight,
@@ -10,6 +11,9 @@ import {
     Search,
     LoaderCircle,
     ImageOff,
+    X,
+    BookOpen,
+    Sparkles,
 } from "lucide-react";
 
 import categoryService from "../../../services/admin/categoryService";
@@ -37,6 +41,9 @@ const extractItems = (response) => {
         response.data?.items,
         response.data?.products,
         response.data?.categories,
+        response.data?.data,
+        response.data?.data?.content,
+        response.data?.data?.items,
     ];
 
     return possibleArrays.find(Array.isArray) || [];
@@ -61,10 +68,10 @@ const getProductId = (product) =>
     getValue(product, ["id", "productId", "product_id"]);
 
 const getCategoryName = (category) =>
-    getValue(category, ["name", "categoryName", "category_name"], "Category");
+    getValue(category, ["categoryName", "name", "category_name"], "Category");
 
 const getProductName = (product) =>
-    getValue(product, ["name", "productName", "product_name"], "Product");
+    getValue(product, ["productName", "name", "product_name"], "Product");
 
 const getCategoryDescription = (category) =>
     getValue(category, ["description", "categoryDescription"], "");
@@ -77,11 +84,16 @@ const getProductDescription = (product) =>
     );
 
 const getProductPrice = (product) =>
-    getValue(
-        product,
-        ["sellingPrice", "selling_price", "price", "salePrice"],
-        null
-    );
+    product?.finalPrice ?? product?.sellingCost ?? null;
+
+const getCategoryImage = (category) =>
+    getValue(category, [
+        "imageUrl",
+        "categoryImageUrl",
+        "categoryImage",
+        "image",
+        "photoUrl",
+    ]);
 
 const getProductImages = (product) => {
     const images = [
@@ -121,11 +133,17 @@ const formatPrice = (price) => {
     })}`;
 };
 
-const getProductCategoryId = (product) =>
-    getValue(product, [
-        "categoryId",
-        "category_id",
-    ]) || product?.category?.id || product?.category?.categoryId;
+const formatPreparationTime = (value) => {
+    if (value === null || value === undefined || value === "") return "";
+
+    const number = Number(value);
+
+    if (!Number.isNaN(number)) {
+        return `${number} minutes`;
+    }
+
+    return String(value);
+};
 
 // =========================================
 // COMPONENT
@@ -141,49 +159,58 @@ const Menu = () => {
     const [loadingCategories, setLoadingCategories] = useState(true);
     const [loadingProducts, setLoadingProducts] = useState(false);
 
-    const [searchTerm, setSearchTerm] = useState("");
+    const [categorySearch, setCategorySearch] = useState("");
+    const [productSearch, setProductSearch] = useState("");
+
     const [error, setError] = useState("");
 
     // =========================================
-    // LOAD PUBLIC CATEGORIES
+    // LOAD CATEGORIES
     // =========================================
 
+    const loadCategories = async () => {
+        try {
+            setLoadingCategories(true);
+            setError("");
+
+            const response = await categoryService.getPublicCategories();
+
+            const categoryList = extractItems(response);
+
+            setCategories(
+                categoryList
+                    .filter((category) => category.active !== false)
+                    .sort(
+                        (a, b) =>
+                            Number(a.displayOrder || 0) -
+                            Number(b.displayOrder || 0)
+                    )
+            );
+        } catch (err) {
+            console.error("Menu categories error:", err);
+            setError("Unable to load menu categories. Please try again.");
+        } finally {
+            setLoadingCategories(false);
+        }
+    };
+
     useEffect(() => {
-        const loadCategories = async () => {
-            try {
-                setLoadingCategories(true);
-                setError("");
-
-                const response =
-                    await categoryService.getPublicCategories();
-
-                const categoryList = extractItems(response);
-
-                setCategories(categoryList);
-            } catch (err) {
-                console.error("Menu categories error:", err);
-                setError("Unable to load menu categories. Please try again.");
-            } finally {
-                setLoadingCategories(false);
-            }
-        };
-
         loadCategories();
     }, []);
 
     // =========================================
-    // LOAD PRODUCTS FOR SELECTED CATEGORY
+    // LOAD PRODUCTS
     // =========================================
 
     const openCategory = async (category) => {
         setSelectedCategory(category);
         setSelectedProduct(null);
-        setSearchTerm("");
+        setProductSearch("");
         setCategoryProducts([]);
+        setError("");
 
         try {
             setLoadingProducts(true);
-            setError("");
 
             const categoryId = getCategoryId(category);
 
@@ -194,7 +221,21 @@ const Menu = () => {
                     100
                 );
 
-            setCategoryProducts(extractItems(response));
+            const products = extractItems(response);
+
+            setCategoryProducts(
+                products
+                    .filter(
+                        (product) =>
+                            product.active !== false &&
+                            product.available !== false
+                    )
+                    .sort(
+                        (a, b) =>
+                            Number(a.displayOrder || 0) -
+                            Number(b.displayOrder || 0)
+                    )
+            );
         } catch (err) {
             console.error("Menu products error:", err);
             setError("Unable to load products for this category.");
@@ -204,14 +245,14 @@ const Menu = () => {
     };
 
     // =========================================
-    // BACK NAVIGATION
+    // NAVIGATION
     // =========================================
 
     const goBackToCategories = () => {
         setSelectedCategory(null);
         setSelectedProduct(null);
         setCategoryProducts([]);
-        setSearchTerm("");
+        setProductSearch("");
         setError("");
     };
 
@@ -220,45 +261,70 @@ const Menu = () => {
     };
 
     // =========================================
-    // FILTER PRODUCTS
+    // CATEGORY SEARCH
+    // =========================================
+
+    const filteredCategories = useMemo(() => {
+        const keyword = categorySearch.trim().toLowerCase();
+
+        if (!keyword) return categories;
+
+        return categories.filter((category) => {
+            const name = String(getCategoryName(category)).toLowerCase();
+            const description = String(
+                getCategoryDescription(category)
+            ).toLowerCase();
+
+            return name.includes(keyword) || description.includes(keyword);
+        });
+    }, [categories, categorySearch]);
+
+    // =========================================
+    // PRODUCT SEARCH
     // =========================================
 
     const filteredProducts = useMemo(() => {
-        const keyword = searchTerm.trim().toLowerCase();
+        const keyword = productSearch.trim().toLowerCase();
 
         if (!keyword) return categoryProducts;
 
         return categoryProducts.filter((product) => {
-            const name = getProductName(product).toLowerCase();
-            const description = getProductDescription(product).toLowerCase();
+            const name = String(getProductName(product)).toLowerCase();
+            const description = String(
+                getProductDescription(product)
+            ).toLowerCase();
 
-            return (
-                name.includes(keyword) ||
-                description.includes(keyword)
-            );
+            return name.includes(keyword) || description.includes(keyword);
         });
-    }, [categoryProducts, searchTerm]);
+    }, [categoryProducts, productSearch]);
 
     // =========================================
-    // PRODUCT DETAILS HELPERS
+    // PRODUCT DETAIL HELPERS
     // =========================================
 
     const getDetail = (product, keys) =>
         getValue(product, keys, "");
 
-    const renderDetail = (label, value, icon = null) => {
-        if (!value) return null;
+    const renderDetail = (label, value, icon) => {
+        if (
+            value === null ||
+            value === undefined ||
+            value === ""
+        ) {
+            return null;
+        }
 
         return (
-            <div className={styles.detailItem}>
-                {icon && (
-                    <span className={styles.detailIcon}>
-                        {icon}
-                    </span>
-                )}
+            <div className={styles.detailItem} key={label}>
+                <div className={styles.detailIcon}>
+                    {icon}
+                </div>
 
-                <div>
-                    <span className={styles.detailLabel}>{label}</span>
+                <div className={styles.detailText}>
+                    <span className={styles.detailLabel}>
+                        {label}
+                    </span>
+
                     <p className={styles.detailValue}>
                         {Array.isArray(value)
                             ? value.join(", ")
@@ -270,22 +336,24 @@ const Menu = () => {
     };
 
     // =========================================
-    // LOADING SCREEN
+    // LOADING
     // =========================================
 
     if (loadingCategories) {
         return (
             <main className={styles.page}>
-                <div className={styles.loading}>
-                    <LoaderCircle className={styles.spinner} size={32} />
-                    <p>Preparing our menu...</p>
+                <div className={styles.container}>
+                    <div className={styles.loading}>
+                        <LoaderCircle className={styles.spinner} size={27} />
+                        <p>Preparing our menu...</p>
+                    </div>
                 </div>
             </main>
         );
     }
 
     // =========================================
-    // PRODUCT DETAILS VIEW
+    // PRODUCT DETAIL VIEW
     // =========================================
 
     if (selectedProduct) {
@@ -298,8 +366,8 @@ const Menu = () => {
         ]);
 
         const taste = getDetail(product, [
-            "taste",
             "tasteProfile",
+            "taste",
             "flavour",
             "flavor",
         ]);
@@ -310,15 +378,15 @@ const Menu = () => {
         ]);
 
         const preparationTime = getDetail(product, [
-            "preparationTime",
             "preparationTimeMinutes",
+            "preparationTime",
             "prepTime",
             "preparation_time",
         ]);
 
         const dietaryInfo = getDetail(product, [
-            "dietaryInfo",
             "dietaryInformation",
+            "dietaryInfo",
             "dietary",
             "dietType",
         ]);
@@ -338,16 +406,31 @@ const Menu = () => {
         return (
             <main className={styles.page}>
                 <div className={styles.container}>
+
+                    <header className={styles.compactHeader}>
+                        <div className={styles.brandMark}>
+                            <Coffee size={17} />
+                        </div>
+
+                        <div className={styles.brandInfo}>
+                            <span className={styles.brandName}>
+                                CHAI CHEW TEA
+                            </span>
+                            <p>Discover our menu</p>
+                        </div>
+                    </header>
+
                     <button
                         type="button"
                         className={styles.backButton}
                         onClick={goBackToProducts}
                     >
-                        <ArrowLeft size={18} />
+                        <ArrowLeft size={15} />
                         Back to {getCategoryName(selectedCategory)}
                     </button>
 
                     <div className={styles.productDetail}>
+
                         <div className={styles.detailGallery}>
                             {images.length > 0 ? (
                                 images.map((image, index) => (
@@ -364,7 +447,7 @@ const Menu = () => {
                                 ))
                             ) : (
                                 <div className={styles.noImageLarge}>
-                                    <ImageOff size={36} />
+                                    <ImageOff size={30} />
                                     <span>Image not available</span>
                                 </div>
                             )}
@@ -389,45 +472,46 @@ const Menu = () => {
 
                             <div className={styles.detailDivider} />
 
-                            <h2 className={styles.sectionHeading}>
-                                Product Information
-                            </h2>
+                            <div className={styles.detailsHeading}>
+                                <span>ABOUT THIS ITEM</span>
+                                <h2>Product Details</h2>
+                            </div>
 
                             <div className={styles.detailsGrid}>
                                 {renderDetail(
                                     "Ingredients",
                                     ingredients,
-                                    <Leaf size={19} />
+                                    <Leaf size={16} />
                                 )}
 
                                 {renderDetail(
                                     "Taste Profile",
                                     taste,
-                                    <Coffee size={19} />
+                                    <Coffee size={16} />
                                 )}
 
                                 {renderDetail(
                                     "Serving Size",
                                     servingSize,
-                                    <Utensils size={19} />
+                                    <Utensils size={16} />
                                 )}
 
                                 {renderDetail(
                                     "Preparation Time",
-                                    preparationTime,
-                                    <Clock size={19} />
+                                    formatPreparationTime(preparationTime),
+                                    <Clock size={16} />
                                 )}
 
                                 {renderDetail(
                                     "Dietary Information",
                                     dietaryInfo,
-                                    <Leaf size={19} />
+                                    <Leaf size={16} />
                                 )}
 
                                 {renderDetail(
                                     "Preparation Method",
                                     preparationMethod,
-                                    <Coffee size={19} />
+                                    <Coffee size={16} />
                                 )}
                             </div>
 
@@ -444,6 +528,11 @@ const Menu = () => {
                                 )}
                         </div>
                     </div>
+
+                    <footer className={styles.footer}>
+                        <strong>CHAI CHEW TEA</strong>
+                        <p>Good food. Good mood. Good moments.</p>
+                    </footer>
                 </div>
             </main>
         );
@@ -457,63 +546,93 @@ const Menu = () => {
         return (
             <main className={styles.page}>
                 <div className={styles.container}>
+
+                    <header className={styles.compactHeader}>
+                        <div className={styles.brandMark}>
+                            <Coffee size={17} />
+                        </div>
+
+                        <div className={styles.brandInfo}>
+                            <span className={styles.brandName}>
+                                CHAI CHEW TEA
+                            </span>
+                            <p>Discover our menu</p>
+                        </div>
+                    </header>
+
                     <button
                         type="button"
                         className={styles.backButton}
                         onClick={goBackToCategories}
                     >
-                        <ArrowLeft size={18} />
+                        <ArrowLeft size={15} />
                         All Categories
                     </button>
 
-                    <header className={styles.categoryHeader}>
-                        <span className={styles.eyebrow}>EXPLORE OUR MENU</span>
+                    <section className={styles.categoryTitle}>
+                        <span className={styles.eyebrow}>
+                            EXPLORE CATEGORY
+                        </span>
 
                         <h1>{getCategoryName(selectedCategory)}</h1>
 
                         {getCategoryDescription(selectedCategory) && (
-                            <p>
-                                {getCategoryDescription(selectedCategory)}
-                            </p>
+                            <p>{getCategoryDescription(selectedCategory)}</p>
                         )}
-                    </header>
+                    </section>
 
                     <div className={styles.productToolbar}>
-                        <div>
+                        <div className={styles.toolbarHeading}>
                             <h2>Our Selection</h2>
                             <span>
-                                {categoryProducts.length} products
+                                {categoryProducts.length} items
                             </span>
                         </div>
 
                         <label className={styles.searchBox}>
-                            <Search size={17} />
+                            <Search size={14} />
 
                             <input
                                 type="search"
-                                placeholder="Search products..."
-                                value={searchTerm}
+                                placeholder="Find an item..."
+                                value={productSearch}
                                 onChange={(event) =>
-                                    setSearchTerm(event.target.value)
+                                    setProductSearch(event.target.value)
                                 }
                             />
+
+                            {productSearch && (
+                                <button
+                                    type="button"
+                                    onClick={() => setProductSearch("")}
+                                    aria-label="Clear search"
+                                >
+                                    <X size={13} />
+                                </button>
+                            )}
                         </label>
                     </div>
 
                     {error && (
                         <div className={styles.errorMessage}>
                             {error}
+                            <button
+                                type="button"
+                                onClick={() => openCategory(selectedCategory)}
+                            >
+                                Retry
+                            </button>
                         </div>
                     )}
 
                     {loadingProducts ? (
                         <div className={styles.loading}>
-                            <LoaderCircle className={styles.spinner} size={30} />
+                            <LoaderCircle className={styles.spinner} size={26} />
                             <p>Loading products...</p>
                         </div>
                     ) : filteredProducts.length === 0 ? (
                         <div className={styles.emptyState}>
-                            <Coffee size={36} />
+                            <Coffee size={29} />
                             <h3>No products found</h3>
                             <p>
                                 There are currently no products to display
@@ -526,13 +645,9 @@ const Menu = () => {
                                 const images = getProductImages(product);
 
                                 return (
-                                    <button
-                                        type="button"
+                                    <article
                                         className={styles.productCard}
                                         key={getProductId(product) || index}
-                                        onClick={() =>
-                                            setSelectedProduct(product)
-                                        }
                                     >
                                         <div className={styles.productImage}>
                                             {images[0] ? (
@@ -543,102 +658,157 @@ const Menu = () => {
                                                 />
                                             ) : (
                                                 <div className={styles.noImage}>
-                                                    <ImageOff size={28} />
+                                                    <ImageOff size={20} />
                                                 </div>
                                             )}
                                         </div>
 
                                         <div className={styles.productCardBody}>
-                                            <div>
-                                                <h3>
-                                                    {getProductName(product)}
-                                                </h3>
+                                            <h3>{getProductName(product)}</h3>
 
-                                                <p>
-                                                    {getProductDescription(product) ||
-                                                        "Discover this item from our menu."}
-                                                </p>
-                                            </div>
+                                            <p>
+                                                {getProductDescription(product) ||
+                                                    "Discover this item from our menu."}
+                                            </p>
 
                                             <div className={styles.productCardFooter}>
-                                                <strong>
+                                                <strong className={styles.price}>
                                                     {formatPrice(
                                                         getProductPrice(product)
                                                     )}
                                                 </strong>
 
-                                                <span>
+                                                <button
+                                                    type="button"
+                                                    className={styles.viewDetailsButton}
+                                                    onClick={() =>
+                                                        setSelectedProduct(product)
+                                                    }
+                                                >
                                                     View details
-                                                    <ChevronRight size={16} />
-                                                </span>
+                                                    <ChevronRight size={13} />
+                                                </button>
                                             </div>
                                         </div>
-                                    </button>
+                                    </article>
                                 );
                             })}
                         </div>
                     )}
+
+                    <footer className={styles.footer}>
+                        <strong>CHAI CHEW TEA</strong>
+                        <p>Good food. Good mood. Good moments.</p>
+                    </footer>
                 </div>
             </main>
         );
     }
 
     // =========================================
-    // MAIN CATEGORY PAGE
+    // MAIN CATEGORY VIEW
     // =========================================
 
     return (
         <main className={styles.page}>
             <div className={styles.container}>
-                <header className={styles.hero}>
-                    <span className={styles.eyebrow}>
-                        GOOD FOOD. GOOD MOOD.
-                    </span>
 
-                    <h1>CHAI CHEW TEA</h1>
+                <header className={styles.compactHeader}>
+                    <div className={styles.brandMark}>
+                        <Coffee size={17} />
+                    </div>
 
-                    <div className={styles.heroLine} />
+                    <div className={styles.brandInfo}>
+                        <span className={styles.brandName}>
+                            CHAI CHEW TEA
+                        </span>
+                        <p>Good food. Good mood.</p>
+                    </div>
 
-                    <h2>Explore Our Menu</h2>
-
-                    <p>
-                        Discover your favourites, explore delicious choices,
-                        and find something special for every moment.
-                    </p>
+                    <div className={styles.headerTag}>
+                        <BookOpen size={12} />
+                        MENU
+                    </div>
                 </header>
+
+                <section className={styles.intro}>
+                    <div>
+                        <span className={styles.eyebrow}>
+                            FRESHLY MADE FOR YOU
+                        </span>
+
+                        <h1>Explore Our Menu</h1>
+
+                        <p>
+                            Find something delicious for every moment.
+                        </p>
+                    </div>
+
+                    <div className={styles.introIcon}>
+                        <Sparkles size={18} />
+                    </div>
+                </section>
+
+                <label className={styles.mainSearch}>
+                    <Search size={15} />
+
+                    <input
+                        type="search"
+                        placeholder="Search categories..."
+                        value={categorySearch}
+                        onChange={(event) =>
+                            setCategorySearch(event.target.value)
+                        }
+                    />
+
+                    {categorySearch && (
+                        <button
+                            type="button"
+                            onClick={() => setCategorySearch("")}
+                            aria-label="Clear search"
+                        >
+                            <X size={14} />
+                        </button>
+                    )}
+                </label>
 
                 <div className={styles.categorySectionHeader}>
                     <div>
-                        <span className={styles.eyebrow}>FRESHLY MADE FOR YOU</span>
+                        <span className={styles.sectionEyebrow}>
+                            WHAT ARE YOU CRAVING?
+                        </span>
                         <h2>Our Categories</h2>
                     </div>
 
                     <span className={styles.categoryCount}>
-                        {categories.length} Categories
+                        {filteredCategories.length} categories
                     </span>
                 </div>
 
                 {error && (
                     <div className={styles.errorMessage}>
                         {error}
+                        <button
+                            type="button"
+                            onClick={loadCategories}
+                        >
+                            Retry
+                        </button>
                     </div>
                 )}
 
-                {categories.length === 0 ? (
+                {filteredCategories.length === 0 ? (
                     <div className={styles.emptyState}>
-                        <Coffee size={36} />
-                        <h3>Menu coming soon</h3>
-                        <p>Our menu categories will appear here.</p>
+                        <Coffee size={29} />
+                        <h3>No categories found</h3>
+                        <p>
+                            Try another search to find menu categories.
+                        </p>
                     </div>
                 ) : (
-                    <div className={styles.categoryGrid}>
-                        {categories.map((category, index) => {
-                            const image = getValue(category, [
-                                "imageUrl",
-                                "categoryImageUrl",
-                                "image",
-                                "photoUrl",
-                            ]);
+                    <div className={styles.categoryList}>
+                        {filteredCategories.map((category, index) => {
+                            const image = getCategoryImage(category);
 
                             return (
                                 <button
@@ -656,32 +826,34 @@ const Menu = () => {
                                             />
                                         ) : (
                                             <div className={styles.noImage}>
-                                                <Coffee size={32} />
+                                                <Coffee size={20} />
                                             </div>
                                         )}
-
-                                        <span className={styles.categoryNumber}>
-                                            {String(index + 1).padStart(2, "0")}
-                                        </span>
                                     </div>
 
                                     <div className={styles.categoryCardBody}>
-                                        <div>
-                                            <h3>
-                                                {getCategoryName(category)}
-                                            </h3>
+                                        <div className={styles.categoryCardTop}>
+                                            <span className={styles.categoryNumber}>
+                                                {String(index + 1).padStart(2, "0")}
+                                            </span>
 
-                                            <p>
-                                                {getCategoryDescription(category) ||
-                                                    "Explore our delicious selection."}
-                                            </p>
+                                            <span className={styles.exploreText}>
+                                                EXPLORE
+                                            </span>
                                         </div>
 
-                                        <span className={styles.exploreLink}>
-                                            Explore Category
-                                            <ChevronRight size={17} />
-                                        </span>
+                                        <h3>{getCategoryName(category)}</h3>
+
+                                        <p>
+                                            {getCategoryDescription(category) ||
+                                                "Explore our delicious selection."}
+                                        </p>
                                     </div>
+
+                                    <span className={styles.exploreLink}>
+                                        <span>Explore</span>
+                                        <ChevronRight size={15} />
+                                    </span>
                                 </button>
                             );
                         })}
@@ -689,7 +861,7 @@ const Menu = () => {
                 )}
 
                 <footer className={styles.footer}>
-                    <span>CHAI CHEW TEA</span>
+                    <strong>CHAI CHEW TEA</strong>
                     <p>Good food. Good mood. Good moments.</p>
                 </footer>
             </div>
