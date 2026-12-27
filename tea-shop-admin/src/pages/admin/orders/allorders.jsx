@@ -204,7 +204,15 @@ const AllOrders = () => {
                 debouncedSearch
             );
 
-            setOrders(getPageContent(response));
+            // Newest orders first on the loaded page.
+            const latestFirst = getPageContent(response).sort((a, b) => {
+                const dateA = new Date(a.createdAt || 0).getTime();
+                const dateB = new Date(b.createdAt || 0).getTime();
+
+                return dateB - dateA;
+            });
+
+            setOrders(latestFirst);
 
             setTotalPages(
                 Number(
@@ -312,7 +320,6 @@ const AllOrders = () => {
             setPrinting(true);
             setError("");
 
-            // Open window immediately during the click event.
             printWindow = window.open(
                 "",
                 "_blank",
@@ -952,7 +959,9 @@ const AllOrders = () => {
         }
 
         const confirmed = window.confirm(
-            `Save changes to bill ${selectedOrder.billNumber || `#${selectedOrder.id}`}?\n\nThe backend will recalculate the order total and profit.`
+            `Save changes to bill ${
+                selectedOrder.billNumber || `#${selectedOrder.id}`
+            }?\n\nThe backend will recalculate the order total and profit.`
         );
 
         if (!confirmed) return;
@@ -993,16 +1002,21 @@ const AllOrders = () => {
 
     // ======================================
     // UPDATE ORDER STATUS
+    // Only cancellation asks for confirmation.
     // ======================================
 
     const handleStatusUpdate = async (order, orderStatus) => {
-        if (order.orderStatus === orderStatus) return;
+        if (!order || order.orderStatus === orderStatus) return;
 
-        const confirmed = window.confirm(
-            `Change bill ${order.billNumber || `#${order.id}`} status from ${order.orderStatus} to ${orderStatus}?`
-        );
+        if (orderStatus === "CANCELLED") {
+            const confirmed = window.confirm(
+                `Are you sure you want to cancel bill ${
+                    order.billNumber || `#${order.id}`
+                }?`
+            );
 
-        if (!confirmed) return;
+            if (!confirmed) return;
+        }
 
         try {
             setActionLoading(true);
@@ -1010,7 +1024,11 @@ const AllOrders = () => {
 
             await orderService.updateOrderStatus(order.id, orderStatus);
 
-            showMessage("Order status updated successfully.");
+            showMessage(
+                orderStatus === "CANCELLED"
+                    ? "Order cancelled successfully."
+                    : "Order status updated successfully."
+            );
 
             await loadOrders(true);
             await refreshSelectedOrder(order.id);
@@ -1032,7 +1050,9 @@ const AllOrders = () => {
         if (!order || order.orderStatus === "CANCELLED") return;
 
         const confirmed = window.confirm(
-            `Are you sure you want to cancel bill ${order.billNumber || `#${order.id}`}?`
+            `Are you sure you want to cancel bill ${
+                order.billNumber || `#${order.id}`
+            }?`
         );
 
         if (!confirmed) return;
@@ -1059,24 +1079,45 @@ const AllOrders = () => {
 
     // ======================================
     // UPDATE PAYMENT STATUS
+    // Only refunds ask for confirmation.
     // ======================================
 
     const handlePaymentUpdate = async (order, paymentStatus) => {
-        if (paymentStatus === order.paymentStatus) return;
+        if (!order || paymentStatus === order.paymentStatus) return;
 
-        const confirmed = window.confirm(
-            `Change bill ${order.billNumber || `#${order.id}`} payment status from ${order.paymentStatus} to ${paymentStatus}?`
-        );
+        const requiresConfirmation = [
+            "PARTIALLY_REFUNDED",
+            "REFUNDED",
+        ].includes(paymentStatus);
 
-        if (!confirmed) return;
+        if (requiresConfirmation) {
+            const confirmed = window.confirm(
+                paymentStatus === "PARTIALLY_REFUNDED"
+                    ? `Are you sure you want to mark bill ${
+                        order.billNumber || `#${order.id}`
+                    } as partially refunded?`
+                    : `Are you sure you want to mark bill ${
+                        order.billNumber || `#${order.id}`
+                    } as fully refunded?`
+            );
+
+            if (!confirmed) return;
+        }
 
         try {
             setActionLoading(true);
             setError("");
 
-            await orderService.updatePaymentStatus(order.id, paymentStatus);
+            await orderService.updatePaymentStatus(
+                order.id,
+                paymentStatus
+            );
 
-            showMessage("Payment status updated successfully.");
+            showMessage(
+                requiresConfirmation
+                    ? "Refund status updated successfully."
+                    : "Payment status updated successfully."
+            );
 
             await loadOrders(true);
             await refreshSelectedOrder(order.id);
@@ -1668,8 +1709,9 @@ const AllOrders = () => {
                                     marginTop: "12px",
                                 }}
                             >
-                                Status changes update the order records. They do not
-                                automatically collect or return money.
+                                Normal status changes are saved immediately.
+                                Cancellation and refund status changes require confirmation.
+                                Status changes do not automatically collect or return money.
                             </p>
                         </div>
 

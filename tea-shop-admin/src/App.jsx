@@ -76,6 +76,12 @@ import OrderConfirmation from "./pages/user/confirmation/confirmation";
 import MyOrders from "./pages/user/myorders/myorders";
 
 // =========================================
+// PUBLIC MENU BOOK
+// =========================================
+
+import MenuBook from "./pages/user/menuitems/menus";
+
+// =========================================
 // APP
 // =========================================
 
@@ -95,6 +101,17 @@ function App() {
                 />
 
                 {/* =====================================
+                    PUBLIC DIGITAL MENU BOOK
+                    SEPARATE MENU QR CODE
+                    NO LOGIN / NO CART / NO ORDERING
+                ===================================== */}
+
+                <Route
+                    path="/menu"
+                    element={<MenuBook />}
+                />
+
+                {/* =====================================
                     ADMIN LOGIN
                 ===================================== */}
 
@@ -105,7 +122,7 @@ function App() {
 
                 {/* =====================================
                     ADMIN PAGES
-                    Protected by AdminLayout
+                    PROTECTED BY ADMIN LAYOUT
                 ===================================== */}
 
                 <Route
@@ -188,7 +205,7 @@ function App() {
 
                 {/* =====================================
                     CUSTOMER WELCOME
-                    QR CODE DESTINATION
+                    ORDERING QR CODE DESTINATION
                 ===================================== */}
 
                 <Route
@@ -219,7 +236,7 @@ function App() {
                         element={<Home />}
                     />
 
-                    {/* MENU */}
+                    {/* ORDERING MENU */}
 
                     <Route
                         path="/customer/menu"
@@ -294,7 +311,6 @@ function App() {
 
                 {/* =====================================
                     UNKNOWN URL
-                    REDIRECT TO CUSTOMER WELCOME
                 ===================================== */}
 
                 <Route

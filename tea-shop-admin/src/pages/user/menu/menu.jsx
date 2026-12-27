@@ -14,7 +14,7 @@ import {
     Leaf,
     RefreshCw,
     Grid2X2,
-    ArrowLeft,
+    BookOpen,
 } from "lucide-react";
 
 import categoryService from "../../../services/admin/categoryService";
@@ -98,7 +98,6 @@ const Menu = () => {
             setLoading(true);
             setError("");
 
-            // Use the existing default-export services.
             const [categoryResponse, productResponse] =
                 await Promise.all([
                     categoryService.getPublicCategories(),
@@ -133,9 +132,7 @@ const Menu = () => {
             );
         } catch (err) {
             console.error("Menu loading error:", err);
-            setError(
-                "Unable to load the menu. Please try again."
-            );
+            setError("Unable to load the menu. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -170,15 +167,9 @@ const Menu = () => {
 
             const matchesSearch =
                 !searchText ||
-                product.productName
-                    ?.toLowerCase()
-                    .includes(searchText) ||
-                product.description
-                    ?.toLowerCase()
-                    .includes(searchText) ||
-                product.categoryName
-                    ?.toLowerCase()
-                    .includes(searchText);
+                product.productName?.toLowerCase().includes(searchText) ||
+                product.description?.toLowerCase().includes(searchText) ||
+                product.categoryName?.toLowerCase().includes(searchText);
 
             return matchesCategory && matchesSearch;
         });
@@ -381,17 +372,29 @@ const Menu = () => {
                         </p>
                     </div>
 
-                    <button
-                        className={styles.refreshButton}
-                        onClick={loadMenu}
-                        disabled={loading}
-                        aria-label="Refresh menu"
-                    >
-                        <RefreshCw
-                            size={19}
-                            className={loading ? styles.spinning : ""}
-                        />
-                    </button>
+                    <div className={styles.headerActions}>
+                        {/* NEW: MENU BOOK BUTTON */}
+                        <button
+                            type="button"
+                            className={styles.menuBookButton}
+                            onClick={() => navigate("/menu")}
+                        >
+                            <BookOpen size={16} />
+                            <span>Menu Book</span>
+                        </button>
+
+                        <button
+                            className={styles.refreshButton}
+                            onClick={loadMenu}
+                            disabled={loading}
+                            aria-label="Refresh menu"
+                        >
+                            <RefreshCw
+                                size={19}
+                                className={loading ? styles.spinning : ""}
+                            />
+                        </button>
+                    </div>
                 </div>
 
                 <div className={styles.searchBox}>
@@ -436,9 +439,7 @@ const Menu = () => {
                                 ? styles.activeCategory
                                 : ""
                         }`}
-                        onClick={() =>
-                            handleCategorySelect("all")
-                        }
+                        onClick={() => handleCategorySelect("all")}
                     >
                         <Coffee size={17} />
                         <span>All Items</span>
@@ -457,9 +458,7 @@ const Menu = () => {
                                 handleCategorySelect(category.id)
                             }
                         >
-                            <span>
-                                {category.categoryName}
-                            </span>
+                            <span>{category.categoryName}</span>
                         </button>
                     ))}
                 </div>
@@ -573,9 +572,7 @@ const Menu = () => {
                         )}
 
                         <div className={styles.modalContent}>
-                            <h2>
-                                {selectedProduct.productName}
-                            </h2>
+                            <h2>{selectedProduct.productName}</h2>
 
                             <p>
                                 {selectedProduct.description ||

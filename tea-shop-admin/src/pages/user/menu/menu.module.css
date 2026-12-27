@@ -24,7 +24,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     margin-bottom: 20px;
 }
 
@@ -53,15 +53,57 @@
     font-size: 12px;
 }
 
+/* HEADER ACTIONS */
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* SMALL MENU BOOK BUTTON */
+
+.menuBookButton {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 10px;
+    border: 1px solid #e8d9c9;
+    border-radius: 10px;
+    background: #faf5ef;
+    color: #795136;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menuBookButton:hover {
+    background: #efe2d3;
+    border-color: #c9a987;
+    transform: translateY(-1px);
+}
+
+.menuBookButton:active {
+    transform: scale(0.97);
+}
+
+/* REFRESH BUTTON */
+
 .refreshButton {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid #eee3d8;
-    border-radius: 13px;
+    border-radius: 12px;
     background: #fff;
     color: #805438;
     cursor: pointer;
@@ -495,7 +537,6 @@
 
 /* =========================================
    FLOATING CART BAR
-   SITS ABOVE BOTTOM NAVIGATION
 ========================================= */
 
 .cartBar {
@@ -504,22 +545,17 @@
     left: 50%;
     bottom: 100px;
     transform: translateX(-50%);
-
     width: calc(100% - 32px);
     max-width: 650px;
     min-height: 65px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
     padding: 10px 13px 10px 17px;
-
     background: #fffdf9;
     border: 1px solid #eee1d4;
     border-radius: 16px;
-
     box-shadow: 0 6px 25px rgba(55, 36, 21, 0.15);
     box-sizing: border-box;
 }
@@ -751,12 +787,34 @@
         margin-bottom: 23px;
     }
 
+    .headerTop {
+        gap: 8px;
+    }
+
     .headerTop h1 {
         font-size: 23px;
     }
 
     .headerTop p {
         font-size: 11px;
+    }
+
+    .headerActions {
+        gap: 6px;
+    }
+
+    .menuBookButton {
+        min-height: 35px;
+        gap: 4px;
+        padding: 0 8px;
+        border-radius: 9px;
+        font-size: 10px;
+    }
+
+    .refreshButton {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
     }
 
     .searchBox {
@@ -822,7 +880,6 @@
         width: 18px;
     }
 
-    /* Cart floats above the bottom navigation */
     .cartBar {
         bottom: 100px;
         width: calc(100% - 26px);
@@ -856,6 +913,40 @@
 
 /* =========================================
    SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+    .headerTop {
+        gap: 5px;
+    }
+
+    .headerTop h1 {
+        font-size: 20px;
+    }
+
+    .headerTop p {
+        font-size: 10px;
+    }
+
+    .headerActions {
+        gap: 5px;
+    }
+
+    .menuBookButton {
+        min-height: 33px;
+        gap: 3px;
+        padding: 0 7px;
+        font-size: 9px;
+    }
+
+    .refreshButton {
+        width: 33px;
+        height: 33px;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
 ========================================= */
 
 @media (max-width: 350px) {
