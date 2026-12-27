@@ -40,6 +40,20 @@ public class JwtFilter extends OncePerRequestFilter {
         this.customerRepository = customerRepository;
     }
 
+    // =========================================
+    // SKIP CORS PREFLIGHT REQUESTS
+    // =========================================
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        return "OPTIONS".equalsIgnoreCase(request.getMethod());
+    }
+
+    // =========================================
+    // JWT FILTER
+    // =========================================
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -49,6 +63,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
+        // Guest/public requests do not need JWT authentication.
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
@@ -60,7 +75,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
             if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                // Verify token signature and expiration before trusting claims.
+                // Check token expiration.
                 if (jwtUtils.isTokenExpired(token)) {
                     SecurityContextHolder.clearContext();
                     filterChain.doFilter(request, response);
@@ -79,7 +94,6 @@ public class JwtFilter extends OncePerRequestFilter {
 
                 } else {
 
-                    // Reject unknown account types.
                     SecurityContextHolder.clearContext();
                 }
             }
@@ -92,8 +106,10 @@ public class JwtFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-
+    // =========================================
     // CUSTOMER AUTHENTICATION
+    // =========================================
+
     private void authenticateCustomer(
             String token,
             HttpServletRequest request
@@ -111,7 +127,6 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
 
-        // Only CUSTOMER role is allowed through customer authentication.
         if (!"CUSTOMER".equals(customer.getRole())) {
             return;
         }
@@ -139,8 +154,10 @@ public class JwtFilter extends OncePerRequestFilter {
                 .setAuthentication(authentication);
     }
 
-
+    // =========================================
     // ADMIN / SUBADMIN AUTHENTICATION
+    // =========================================
+
     private void authenticateAdmin(
             String token,
             HttpServletRequest request
@@ -177,3 +194,12 @@ public class JwtFilter extends OncePerRequestFilter {
                 .setAuthentication(authentication);
     }
 }
+
+
+
+
+
+
+
+
+

@@ -1,8 +1,8 @@
-
 import { Outlet } from "react-router-dom";
 
 import CustomerTopBar from "../Topbar/topBar";
 import CustomerBottomBar from "../bottom/bottombar";
+import FloatingCustomerAI from "../FloatingAi/ai";
 
 import styles from "./customerLayout.module.css";
 
@@ -16,6 +16,8 @@ const CustomerLayout = () => {
             </main>
 
             <CustomerBottomBar />
+
+            <FloatingCustomerAI />
         </div>
     );
 };

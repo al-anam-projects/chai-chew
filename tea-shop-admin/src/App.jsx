@@ -69,6 +69,13 @@ import Cart from "./pages/user/cart/cart";
 import Account from "./pages/user/account/myaccount";
 
 // =========================================
+// CUSTOMER ORDER PAGES
+// =========================================
+
+import OrderConfirmation from "./pages/user/confirmation/confirmation";
+import MyOrders from "./pages/user/myorders/myorders";
+
+// =========================================
 // APP
 // =========================================
 
@@ -77,21 +84,27 @@ function App() {
         <BrowserRouter>
             <Routes>
 
-                {/* DEFAULT PAGE */}
+                {/* =====================================
+                    DEFAULT PAGE
+                ===================================== */}
 
                 <Route
                     path="/"
                     element={<Navigate to="/admin/login" replace />}
                 />
 
-                {/* ADMIN LOGIN */}
+                {/* =====================================
+                    ADMIN LOGIN
+                ===================================== */}
 
                 <Route
                     path="/admin/login"
                     element={<Login />}
                 />
 
-                {/* ADMIN PAGES */}
+                {/* =====================================
+                    ADMIN PAGES
+                ===================================== */}
 
                 <Route
                     path="/admin"
@@ -165,37 +178,57 @@ function App() {
 
                 </Route>
 
-                {/* CUSTOMER WELCOME */}
+                {/* =====================================
+                    CUSTOMER WELCOME
+                ===================================== */}
 
                 <Route
                     path="/customer"
                     element={<Welcome />}
                 />
 
-                {/* CUSTOMER LOGIN */}
+                {/* =====================================
+                    CUSTOMER LOGIN
+                ===================================== */}
 
                 <Route
                     path="/customer/login"
                     element={<CustomerLogin />}
                 />
 
-                {/* CUSTOMER PAGES */}
+                {/* =====================================
+                    CUSTOMER PAGES
+                    All pages use CustomerLayout
+                ===================================== */}
 
                 <Route element={<CustomerLayout />}>
+
+                    {/* HOME */}
 
                     <Route
                         path="/customer/home"
                         element={<Home />}
                     />
 
+                    {/* MENU */}
+
                     <Route
                         path="/customer/menu"
                         element={<Menu />}
                     />
 
+                    {/* CART */}
+
                     <Route
                         path="/customer/cart"
                         element={<Cart />}
+                    />
+
+                    {/* ORDER CONFIRMATION */}
+
+                    <Route
+                        path="/customer/order-confirmation"
+                        element={<OrderConfirmation />}
                     />
 
                     {/* MY ACCOUNT */}
@@ -205,37 +238,30 @@ function App() {
                         element={<Account />}
                     />
 
-                    {/* CUSTOMER ORDERS */}
+                    {/* MY ORDERS */}
 
                     <Route
                         path="/customer/orders"
-                        element={
-                            <div style={{ padding: "30px" }}>
-                                My Orders page coming next.
-                            </div>
-                        }
+                        element={<MyOrders />}
                     />
 
-                    {/* CURRENT ORDER TRACKING */}
+                    {/* ORDER TRACKING
+                        Uses the same My Orders page.
+                    */}
 
                     <Route
                         path="/customer/orders/current"
-                        element={
-                            <div style={{ padding: "30px" }}>
-                                Order Tracking page coming next.
-                            </div>
-                        }
+                        element={<MyOrders />}
                     />
 
-                    {/* CUSTOMER ORDER HISTORY */}
+                    {/* CUSTOMER ORDER HISTORY
+                        Logged-in customers see history
+                        inside MyOrders.
+                    */}
 
                     <Route
                         path="/customer/history"
-                        element={
-                            <div style={{ padding: "30px" }}>
-                                Order History page coming next.
-                            </div>
-                        }
+                        element={<MyOrders />}
                     />
 
                     {/* CUSTOMER SPENDING */}
@@ -262,7 +288,9 @@ function App() {
 
                 </Route>
 
-                {/* UNKNOWN URL */}
+                {/* =====================================
+                    UNKNOWN URL
+                ===================================== */}
 
                 <Route
                     path="*"

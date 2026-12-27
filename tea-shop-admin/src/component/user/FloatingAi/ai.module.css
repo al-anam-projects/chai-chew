@@ -1,0 +1,545 @@
+
+.aiContainer {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+/* =====================================
+   FLOATING DRAGGABLE BUTTON
+===================================== */
+
+.floatingButton {
+    position: fixed;
+    width: 58px;
+    height: 58px;
+
+    border: 1px solid rgba(126, 239, 180, 0.45);
+    border-radius: 50%;
+
+    background: linear-gradient(145deg, #173f30, #071b16);
+    color: #c7ffdd;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    pointer-events: auto;
+
+    box-shadow:
+        0 0 12px rgba(76, 255, 158, 0.3),
+        0 0 30px rgba(76, 255, 158, 0.15),
+        inset 0 0 12px rgba(120, 255, 180, 0.1);
+
+    animation: floatingGlow 2.5s ease-in-out infinite;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        scale 0.2s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.floatingButton:active {
+    cursor: grabbing;
+    scale: 0.94;
+}
+
+.floatingButtonActive {
+    animation: none;
+    background: #143c2c;
+    color: #ffffff;
+}
+
+.aiBadge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+
+    padding: 3px 5px;
+    border-radius: 10px;
+
+    background: #a7f3c2;
+    color: #102b1e;
+
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.dragIndicator {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+
+    width: 19px;
+    height: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #d5fbe2;
+    color: #143c2c;
+
+    border: 2px solid #0a2119;
+}
+
+@keyframes floatingGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 10px rgba(76, 255, 158, 0.25),
+            0 0 22px rgba(76, 255, 158, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px rgba(76, 255, 158, 0.5),
+            0 0 38px rgba(76, 255, 158, 0.24);
+    }
+}
+
+/* =====================================
+   VOICE ASSISTANT PANEL
+===================================== */
+
+.voicePanel {
+    position: fixed;
+    right: 20px;
+    bottom: 95px;
+
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    height: 490px;
+    max-height: calc(100dvh - 30px);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    pointer-events: auto;
+
+    border: 1px solid rgba(126, 239, 180, 0.2);
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 50% 38%,
+            rgba(29, 99, 67, 0.22),
+            transparent 42%
+        ),
+        linear-gradient(155deg, #101d19, #07110e 75%);
+
+    box-shadow:
+        0 20px 65px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(74, 222, 128, 0.08);
+
+    color: #ecfdf3;
+
+    animation: panelEnter 0.25s ease-out;
+}
+
+@keyframes panelEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.panelHeader {
+    min-height: 70px;
+    padding: 13px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.brandInfo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brandIcon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    background: rgba(92, 220, 145, 0.12);
+    border: 1px solid rgba(92, 220, 145, 0.2);
+
+    color: #a7f3c2;
+}
+
+.brandInfo h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #effff4;
+}
+
+.brandInfo p {
+    margin: 5px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 11px;
+    color: #8fa99a;
+}
+
+.onlineDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #57e69a;
+    box-shadow: 0 0 9px #57e69a;
+}
+
+.closeButton {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.05);
+    color: #b8cabe;
+
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+/* =====================================
+   MAIN VOICE CONTENT
+===================================== */
+
+.voiceContent {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+    text-align: center;
+}
+
+.aiOrbArea {
+    width: 155px;
+    height: 155px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 13px;
+}
+
+.aiOrb {
+    width: 112px;
+    height: 112px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 30%, #3c9c6b, #123f2d 65%, #071b13);
+
+    border: 1px solid rgba(130, 255, 179, 0.5);
+
+    box-shadow:
+        0 0 0 9px rgba(81, 211, 135, 0.06),
+        0 0 0 19px rgba(81, 211, 135, 0.035),
+        0 0 35px rgba(81, 211, 135, 0.3);
+
+    color: #d4ffe2;
+
+    animation: orbIdle 3s ease-in-out infinite;
+}
+
+.orbInner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes orbIdle {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.orbListening {
+    animation: orbListening 1s ease-in-out infinite;
+    box-shadow:
+        0 0 0 10px rgba(74, 222, 128, 0.12),
+        0 0 0 22px rgba(74, 222, 128, 0.06),
+        0 0 45px rgba(74, 222, 128, 0.55);
+}
+
+@keyframes orbListening {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+.orbSpeaking {
+    animation: orbSpeaking 0.6s ease-in-out infinite alternate;
+    box-shadow:
+        0 0 0 10px rgba(80, 190, 255, 0.12),
+        0 0 0 22px rgba(80, 190, 255, 0.06),
+        0 0 45px rgba(80, 190, 255, 0.45);
+}
+
+@keyframes orbSpeaking {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+.orbThinking {
+    animation: orbThinking 1.2s ease-in-out infinite;
+}
+
+@keyframes orbThinking {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(12deg) scale(1.08);
+    }
+}
+
+.voiceContent h2 {
+    margin: 8px 0 0;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #f1fff5;
+}
+
+.statusText {
+    min-height: 20px;
+    margin: 9px 0 20px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #9ab5a3;
+}
+
+/* =====================================
+   LANGUAGE SELECTOR
+===================================== */
+
+.languageSelector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 24px;
+
+    color: #8fbba0;
+}
+
+.languageSelector button {
+    padding: 8px 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.04);
+    color: #aabdb0;
+
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.languageSelector button.languageActive {
+    border-color: rgba(120, 240, 163, 0.45);
+    background: rgba(80, 190, 115, 0.16);
+    color: #baffce;
+}
+
+.languageSelector button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   VOICE CONTROLS
+===================================== */
+
+.voiceControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+}
+
+.micButton {
+    width: 67px;
+    height: 67px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(139, 255, 179, 0.55);
+    border-radius: 50%;
+
+    background: linear-gradient(145deg, #45c77c, #16804c);
+    color: #ffffff;
+
+    box-shadow:
+        0 0 20px rgba(74, 222, 128, 0.27),
+        inset 0 1px 4px rgba(255, 255, 255, 0.2);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.micButton:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px rgba(74, 222, 128, 0.4);
+}
+
+.micActive {
+    background: linear-gradient(145deg, #ef7676, #bd3333);
+    border-color: #ffaaaa;
+
+    box-shadow: 0 0 24px rgba(239, 83, 83, 0.35);
+}
+
+.micButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.soundButton {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.05);
+    color: #b8d5c1;
+
+    cursor: pointer;
+}
+
+.bottomHint {
+    margin: 19px 0 0;
+    color: #708c79;
+    font-size: 10px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.panelFooter {
+    min-height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+
+    color: #789382;
+    font-size: 10px;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+    .voicePanel {
+        width: calc(100vw - 20px);
+        right: 10px;
+        bottom: 85px;
+        height: min(490px, calc(100dvh - 20px));
+    }
+
+    .aiOrbArea {
+        width: 135px;
+        height: 135px;
+    }
+
+    .aiOrb {
+        width: 100px;
+        height: 100px;
+    }
+
+    .voiceContent h2 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floatingButton,
+    .aiOrb,
+    .orbListening,
+    .orbSpeaking,
+    .orbThinking {
+        animation: none;
+    }
+}

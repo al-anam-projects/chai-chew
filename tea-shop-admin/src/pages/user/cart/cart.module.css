@@ -486,3 +486,45 @@
     cursor: not-allowed;
 }
 
+
+
+.requiredNote {
+    color: #8a8a8a;
+    font-size: 12px;
+    margin: -7px 0 14px;
+}
+
+.customerDetails label span {
+    color: #dc5656;
+    margin-left: 3px;
+}
+
+.formError {
+    padding: 11px 13px;
+    margin-top: 14px;
+    border: 1px solid #f0caca;
+    border-radius: 9px;
+    background: #fff2f2;
+    color: #c03939;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.checkoutButton:disabled,
+.continueButton:disabled,
+.clearButton:disabled,
+.backButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spin {
+    animation: cartSpin 0.8s linear infinite;
+}
+
+@keyframes cartSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+

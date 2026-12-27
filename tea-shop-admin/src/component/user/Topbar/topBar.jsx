@@ -1,4 +1,5 @@
 
+
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -269,7 +270,7 @@ const CustomerTopBar = () => {
                             <button
                                 type="button"
                                 className={styles.menuItem}
-                                onClick={() => goTo("/customer/reorder")}
+                                onClick={() => goTo("/customer/orders")}
                             >
                                 <Repeat2 size={19} />
                                 <span>Reorder</span>
@@ -321,3 +322,4 @@ const CustomerTopBar = () => {
 };
 
 export default CustomerTopBar;
+

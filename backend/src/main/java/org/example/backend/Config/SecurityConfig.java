@@ -48,15 +48,19 @@ public class SecurityConfig {
         this.jwtFilter = jwtFilter;
     }
 
-
+    // =========================================
     // PASSWORD ENCODER
+    // =========================================
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-
+    // =========================================
     // CORS CONFIGURATION
+    // =========================================
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -96,8 +100,10 @@ public class SecurityConfig {
         return source;
     }
 
-
+    // =========================================
     // SECURITY FILTER CHAIN
+    // =========================================
+
     @Bean
     public SecurityFilterChain filterChain(
             HttpSecurity http
@@ -134,7 +140,13 @@ public class SecurityConfig {
                                 "/api/tea-shop/customer/auth/login"
                         ).permitAll()
 
-                        // PUBLIC CUSTOMER MENU
+                        // PUBLIC GUEST ORDER CREATION
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/tea-shop/public/orders"
+                        ).permitAll()
+
+                        // PUBLIC MENU AND ORDER TRACKING
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/tea-shop/public/**"
@@ -159,8 +171,10 @@ public class SecurityConfig {
         return http.build();
     }
 
-
+    // =========================================
     // AUTHENTICATION MANAGER
+    // =========================================
+
     @Bean
     public AuthenticationManager authenticationManager() {
 
