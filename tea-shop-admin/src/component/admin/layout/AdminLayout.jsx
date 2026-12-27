@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
-import AdminSidebar from "../sidebar/AdminSidebar";
+import AdminSidebar from "../Sidebar/AdminSidebar";
 import styles from "./AdminLayout.module.css";
 
 const pageTitles = {
