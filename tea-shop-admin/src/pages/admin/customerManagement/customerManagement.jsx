@@ -31,7 +31,7 @@ import {
     resetCustomerPin,
 } from "../../../services/admin/customerService";
 
-import styles from "./CustomerManagement.module.css";
+import styles from "./customerManagement.module.css";
 
 const getCustomerList = (response) => {
     if (Array.isArray(response)) return response;
